@@ -1,7 +1,9 @@
 import {
   dayOptionRows,
+  BROAD_FOCUS_OPTIONS,
   FOCUS_TAGS,
-  focusOptionRows,
+  MUSCLE_FOCUS_OPTIONS,
+  muscleOptionRows,
   LEVEL_TAGS,
   tagOptionRows,
   optionRows,
@@ -26,9 +28,9 @@ describe('TemplateFiltersSheetLogic (GT-217)', () => {
     ]);
   });
 
-  test('Focus lays the broad focuses three to a row, the narrow ones two (GT-265)', () => {
-    expect(focusOptionRows()).toEqual([
-      ['full-body', 'upper', 'lower'],
+  test('the broad focuses go under Focus, the narrow ones under Muscles, two to a row (GT-265)', () => {
+    expect(BROAD_FOCUS_OPTIONS).toEqual(['full-body', 'upper', 'lower']);
+    expect(muscleOptionRows(MUSCLE_FOCUS_OPTIONS)).toEqual([
       ['arms', 'chest-shoulders'],
       ['glutes', 'abs'],
     ]);

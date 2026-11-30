@@ -42,6 +42,7 @@ describe('TemplateFiltersSheet (GT-217)', () => {
     ]) {
       expect(screen.getByRole('button', { name: label })).toBeTruthy();
     }
+    expect(screen.getByText('Muscles')).toBeTruthy();
     expect(screen.getByText('Hybrid only')).toBeTruthy();
     expect(
       screen.getByText(/Hybrid mixes strength with power, boxing or movement work/),

@@ -13,17 +13,20 @@ export const FOCUS_TAGS: readonly TemplateTag[] = TEMPLATE_TAGS.filter(
   (tag) => TEMPLATE_TAG_GROUP[tag] === 'focus',
 );
 
+/**
+ * The sheet shows the focus tags in two sections (GT-265, Artem 30.11.2026): Focus holds the broad
+ * ones, three to a row; Muscles the narrow ones, two to a row — one mixed list left rows of
+ * different widths. Both are still one filter group: a pick in either lets a template through.
+ */
 const BROAD_FOCUS_TAGS: readonly TemplateTag[] = ['full-body', 'upper', 'lower'];
 
-/**
- * The Focus options as the sheet lays them out (GT-265): the three broad focuses in one row, the
- * narrow ones two to a row — three to a row would squeeze `Chest & shoulders` onto two lines.
- */
-export function focusOptionRows(): TemplateTag[][] {
-  const broad = FOCUS_TAGS.filter((tag) => BROAD_FOCUS_TAGS.includes(tag));
-  const narrow = FOCUS_TAGS.filter((tag) => !BROAD_FOCUS_TAGS.includes(tag));
-  return [...optionRows(broad, TAG_OPTIONS_PER_ROW), ...optionRows(narrow, NARROW_FOCUS_PER_ROW)];
-}
+export const BROAD_FOCUS_OPTIONS: readonly TemplateTag[] = FOCUS_TAGS.filter((tag) =>
+  BROAD_FOCUS_TAGS.includes(tag),
+);
+
+export const MUSCLE_FOCUS_OPTIONS: readonly TemplateTag[] = FOCUS_TAGS.filter(
+  (tag) => !BROAD_FOCUS_TAGS.includes(tag),
+);
 
 /** The Level options (GT-265), in `TEMPLATE_TAGS` order: Beginner, Intermediate, Advanced. */
 export const LEVEL_TAGS: readonly TemplateTag[] = TEMPLATE_TAGS.filter(
@@ -74,16 +77,21 @@ export function optionRows<T>(values: readonly T[], perRow: number): T[][] {
 
 const DAY_OPTIONS_PER_ROW = 4;
 const TAG_OPTIONS_PER_ROW = 3;
-const NARROW_FOCUS_PER_ROW = 2;
+const MUSCLE_OPTIONS_PER_ROW = 2;
 
 /** The Days options, four to a row. */
 export function dayOptionRows(dayCounts: readonly number[]): number[][] {
   return optionRows(dayCounts, DAY_OPTIONS_PER_ROW);
 }
 
-/** The Level options, three to a row — longer labels than the days'. */
+/** The Focus and Level options, three to a row — longer labels than the days'. */
 export function tagOptionRows(tags: readonly TemplateTag[]): TemplateTag[][] {
   return optionRows(tags, TAG_OPTIONS_PER_ROW);
+}
+
+/** The Muscles options, two to a row — `Chest & shoulders` doesn't fit a third. */
+export function muscleOptionRows(tags: readonly TemplateTag[]): TemplateTag[][] {
+  return optionRows(tags, MUSCLE_OPTIONS_PER_ROW);
 }
 
 /** The confirm button: `Show 3 templates`, or `No matches` at zero. */

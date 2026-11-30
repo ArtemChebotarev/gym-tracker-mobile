@@ -4,7 +4,8 @@
 // two read and behave as one: a draft selection, `Reset` in the header, `Show N templates` below.
 //
 // Groups as Artem chose them (05.11.2026): how many days a week, the focus (Full body, Upper body,
-// Lower body, and since GT-265 the narrow ones — Arms, Chest & shoulders, Glutes, Abs), and Hybrid.
+// Lower body, and since GT-265 the narrow ones — Arms, Chest & shoulders, Glutes, Abs — in a
+// section of their own, Muscles), and Hybrid.
 // Hybrid is a switch rather than an option, because it is a yes or no, and its description is where
 // the word is explained — the one place a new user meets it with room for a sentence. GT-265 added
 // the level (Beginner, Intermediate, Advanced) once the catalog grew past what a list can show
@@ -26,9 +27,11 @@ import { templateDayCountLabel, templateTagLabel } from './templateLabels';
 import {
   dayOptionRows,
   tagOptionRows,
-  focusOptionRows,
+  BROAD_FOCUS_OPTIONS,
   isHybridOnly,
   LEVEL_TAGS,
+  MUSCLE_FOCUS_OPTIONS,
+  muscleOptionRows,
   setHybridOnly,
   templateApplyLabel,
   toggleDayCount,
@@ -113,11 +116,27 @@ export function TemplateFiltersSheet({
       </FilterSection>
 
       <FilterSection title="Focus">
-        <TagOptions rows={focusOptionRows()} filters={filters} onChangeFilters={onChangeFilters} />
+        <TagOptions
+          rows={tagOptionRows(BROAD_FOCUS_OPTIONS)}
+          filters={filters}
+          onChangeFilters={onChangeFilters}
+        />
+      </FilterSection>
+
+      <FilterSection title="Muscles">
+        <TagOptions
+          rows={muscleOptionRows(MUSCLE_FOCUS_OPTIONS)}
+          filters={filters}
+          onChangeFilters={onChangeFilters}
+        />
       </FilterSection>
 
       <FilterSection title="Level">
-        <TagOptions rows={tagOptionRows(LEVEL_TAGS)} filters={filters} onChangeFilters={onChangeFilters} />
+        <TagOptions
+          rows={tagOptionRows(LEVEL_TAGS)}
+          filters={filters}
+          onChangeFilters={onChangeFilters}
+        />
       </FilterSection>
 
       <FilterSection>
