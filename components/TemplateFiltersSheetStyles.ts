@@ -14,4 +14,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: SPACING['space/gap'],
   },
+  // The place of a missing option in a short last row, as wide as one (FilterOption is `flex: 1`).
+  emptyOption: {
+    flex: 1,
+  },
 });

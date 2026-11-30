@@ -4,7 +4,7 @@
 // two read and behave as one: a draft selection, `Reset` in the header, `Show N templates` below.
 //
 // Groups as Artem chose them (05.11.2026): how many days a week, the focus (Full body, Upper body,
-// Lower body, and since GT-265 the narrow ones — Arms, Chest & shoulders, Glutes, Abs — in a
+// Lower body, and since GT-265 the narrow ones — Arms, Chest & shoulders, Quads, Glutes, Abs — in a
 // section of their own, Muscles), and Hybrid.
 // Hybrid is a switch rather than an option, because it is a yes or no, and its description is where
 // the word is explained — the one place a new user meets it with room for a sentence. GT-265 added
@@ -61,6 +61,8 @@ function TagOptions({
   filters: TemplateFilters;
   onChangeFilters: (filters: TemplateFilters) => void;
 }) {
+  // A short last row keeps the width of the rows above: the gap is filled, not stretched over.
+  const perRow = Math.max(...rows.map((row) => row.length));
   return (
     <View style={styles.optionRows}>
       {rows.map((row) => (
@@ -72,6 +74,9 @@ function TagOptions({
               selected={filters.tags?.includes(tag) ?? false}
               onPress={() => onChangeFilters(toggleTag(filters, tag))}
             />
+          ))}
+          {Array.from({ length: perRow - row.length }, (_, index) => (
+            <View key={`empty-${index}`} style={styles.emptyOption} />
           ))}
         </View>
       ))}

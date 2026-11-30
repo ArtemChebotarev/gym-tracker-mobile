@@ -34,6 +34,7 @@ describe('TemplateFiltersSheet (GT-217)', () => {
       'Lower body',
       'Arms',
       'Chest & shoulders',
+      'Quads',
       'Glutes',
       'Abs',
       'Beginner',

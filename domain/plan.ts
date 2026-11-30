@@ -49,6 +49,7 @@ export const TEMPLATE_TAGS = [
   // `upper` and `arms`, so it shows under either filter (Artem, 30.11.2026).
   'arms',
   'chest-shoulders',
+  'quads',
   'glutes',
   'abs',
   'hybrid',
@@ -72,6 +73,7 @@ export const TEMPLATE_TAG_GROUP: Readonly<Record<TemplateTag, TemplateTagGroup>>
   lower: 'focus',
   arms: 'focus',
   'chest-shoulders': 'focus',
+  quads: 'focus',
   glutes: 'focus',
   abs: 'focus',
   hybrid: 'style',

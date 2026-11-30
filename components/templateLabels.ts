@@ -48,6 +48,7 @@ const TAG_LABELS: Record<TemplateTag, string> = {
   lower: 'Lower body',
   arms: 'Arms',
   'chest-shoulders': 'Chest & shoulders',
+  quads: 'Quads',
   glutes: 'Glutes',
   abs: 'Abs',
   hybrid: 'Hybrid',

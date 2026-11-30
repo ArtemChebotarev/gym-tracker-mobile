@@ -23,6 +23,7 @@ describe('TemplateFiltersSheetLogic (GT-217)', () => {
       'lower',
       'arms',
       'chest-shoulders',
+      'quads',
       'glutes',
       'abs',
     ]);
@@ -32,7 +33,8 @@ describe('TemplateFiltersSheetLogic (GT-217)', () => {
     expect(BROAD_FOCUS_OPTIONS).toEqual(['full-body', 'upper', 'lower']);
     expect(muscleOptionRows(MUSCLE_FOCUS_OPTIONS)).toEqual([
       ['arms', 'chest-shoulders'],
-      ['glutes', 'abs'],
+      ['quads', 'glutes'],
+      ['abs'],
     ]);
   });
 

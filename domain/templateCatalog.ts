@@ -23,7 +23,7 @@
 // GT-265 added the new templates below the first six, one per category and number of days, and two
 // more tag groups (research and decisions: Notion, "Training Templates"):
 //
-// - Narrow focuses next to the broad ones — `arms`, `chest-shoulders`, `glutes`, `abs`. A template
+// - Narrow focuses next to the broad ones — `arms`, `chest-shoulders`, `quads`, `glutes`, `abs`. A template
 //   that prioritizes part of the body keeps its broad tag too (`upper` + `arms`), so it shows under
 //   either filter.
 // - A level, one per catalog template: `beginner` for Full Body · 2 days and the easy existing ones,
@@ -839,7 +839,7 @@ export const TEMPLATE_CATALOG: readonly Unsaved<MesoTemplate>[] = [
     id: 'lower-body-focus-2-days',
     name: 'Lower Body Focus',
     description: 'Legs and glutes grow; upper maintained',
-    tags: ['lower', 'intermediate'],
+    tags: ['lower', 'quads', 'intermediate'],
     source: 'catalog',
     isHidden: false,
     weekPlan: {
@@ -880,7 +880,7 @@ export const TEMPLATE_CATALOG: readonly Unsaved<MesoTemplate>[] = [
     id: 'lower-body-focus-3-days',
     name: 'Lower Body Focus',
     description: 'Legs and glutes grow; upper maintained',
-    tags: ['lower', 'intermediate'],
+    tags: ['lower', 'quads', 'intermediate'],
     source: 'catalog',
     isHidden: false,
     weekPlan: {
@@ -933,7 +933,7 @@ export const TEMPLATE_CATALOG: readonly Unsaved<MesoTemplate>[] = [
     id: 'lower-body-focus-4-days',
     name: 'Lower Body Focus',
     description: 'Legs and glutes grow; upper maintained',
-    tags: ['lower', 'intermediate'],
+    tags: ['lower', 'quads', 'intermediate'],
     source: 'catalog',
     isHidden: false,
     weekPlan: {
@@ -991,7 +991,7 @@ export const TEMPLATE_CATALOG: readonly Unsaved<MesoTemplate>[] = [
     id: 'lower-body-focus-5-days',
     name: 'Lower Body Focus',
     description: 'Legs and glutes grow; upper maintained',
-    tags: ['lower', 'advanced'],
+    tags: ['lower', 'quads', 'advanced'],
     source: 'catalog',
     isHidden: false,
     weekPlan: {
