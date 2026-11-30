@@ -1,8 +1,11 @@
 import {
+  beforeLayout,
+  dialMetrics,
   endEarlyMessage,
   intervalSummaryView,
   intervalTimerView,
 } from '@components/IntervalTimerScreenLogic';
+import { SIZES, TYPOGRAPHY } from '@design/tokens';
 import type { IntervalTimerRound } from '@domain/intervalTimer';
 import {
   endIntervalTimerEarly,
@@ -240,5 +243,38 @@ describe('a mobility block (GT-107)', () => {
       'It will be logged as 3:18 of 10:00.',
     );
     expect(endEarlyMessage(active(T0, BLOCK, COOLDOWN), T0)).toBe('Nothing has been logged yet.');
+  });
+});
+
+describe('dialMetrics (GT-263)', () => {
+  const FULL = SIZES['size/timer-dial'];
+  const CLOCK = TYPOGRAPHY['type/timer-clock'].fontSize;
+  const NEXT = 20;
+
+  test('a large iPhone with room to spare: the dial at its full size, the time at its own', () => {
+    expect(dialMetrics({ width: 400, height: 600 }, NEXT)).toEqual({
+      size: FULL,
+      clockFontSize: CLOCK,
+    });
+  });
+
+  test('a narrow iPhone: the width holds the dial, the time scales down with it', () => {
+    const { size, clockFontSize } = dialMetrics({ width: 335, height: 600 }, NEXT);
+    expect(size).toBe(335);
+    expect(clockFontSize).toBe(Math.round((CLOCK * 335) / FULL));
+  });
+
+  test('a short iPhone: the height holds the dial, less the line under it and its gap', () => {
+    // 330 of room − 20 for the line − 20 for the gap above it.
+    expect(dialMetrics({ width: 335, height: 330 }, NEXT).size).toBe(290);
+  });
+
+  test('no room at all draws no dial rather than a negative one', () => {
+    expect(dialMetrics({ width: 335, height: 10 }, NEXT).size).toBe(0);
+  });
+
+  test('before layout: the screen width inside its side padding, the height unbounded', () => {
+    expect(beforeLayout(375)).toEqual({ width: 335, height: Number.POSITIVE_INFINITY });
+    expect(dialMetrics(beforeLayout(375), 0).size).toBe(335);
   });
 });

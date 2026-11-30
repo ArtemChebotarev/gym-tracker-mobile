@@ -1,4 +1,5 @@
 import { formatClock } from '@design/formatClock';
+import { SIZES, SPACING, TYPOGRAPHY } from '@design/tokens';
 import type { IntervalTimer, IntervalTimerRound } from '@domain/intervalTimer';
 import {
   intervalPhaseProgress,
@@ -241,4 +242,32 @@ export function endEarlyMessage(active: ActiveIntervalTimer, now: number): strin
     lines.push('Nothing has been logged yet.');
   }
   return lines.join(' ');
+}
+
+/** The room between the phase and the controls, where the dial and the line under it sit. */
+export type DialSpace = { width: number; height: number };
+
+/** The dial and the time in it, as large as the screen lets them be (GT-263). */
+export type DialMetrics = { size: number; clockFontSize: number };
+
+/**
+ * The room before it has been measured, for the first frame: the screen's width inside its side
+ * padding, and no limit on the height.
+ */
+export function beforeLayout(windowWidth: number): DialSpace {
+  const padding = SPACING['space/sheet'];
+  return { width: windowWidth - padding - padding, height: Number.POSITIVE_INFINITY };
+}
+
+/**
+ * How large the dial is drawn: `size/timer-dial` at most, and no wider or taller than its room —
+ * less the line under the dial and its gap — so on a small iPhone nothing below it is pushed off
+ * the screen. The time scales with the dial.
+ */
+export function dialMetrics(room: DialSpace, nextHeight: number): DialMetrics {
+  const full = SIZES['size/timer-dial'];
+  const height = room.height - nextHeight - SPACING['space/sheet'];
+  const size = Math.max(0, Math.floor(Math.min(full, room.width, height)));
+  const clockFontSize = Math.round((TYPOGRAPHY['type/timer-clock'].fontSize * size) / full);
+  return { size, clockFontSize };
 }
