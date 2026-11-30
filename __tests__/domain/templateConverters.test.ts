@@ -267,3 +267,20 @@ describe('applyTemplate: hybrid settings (GT-159)', () => {
     expect(applyTemplate(template, library, [])).not.toHaveProperty('exerciseSettings');
   });
 });
+
+describe('every shipped template (GT-265)', () => {
+  test.each(TEMPLATE_CATALOG.map(({ id }) => id))(
+    '%s becomes a draft with every day and exercise it plans',
+    (templateId) => {
+      const shipped = TEMPLATE_CATALOG.find(({ id }) => id === templateId)!;
+      const library = EXERCISE_CATALOG.map((entry) => ({ ...STAMPS, ...entry }));
+
+      const draft = applyTemplate({ ...shipped, ...STAMPS }, library, []);
+
+      expect(draft.daysPerWeek).toBe(shipped.weekPlan.days.length);
+      expect(draft.weekPlan.days.map((day) => day.exercises)).toEqual(
+        shipped.weekPlan.days.map((day) => day.exercises),
+      );
+    },
+  );
+});

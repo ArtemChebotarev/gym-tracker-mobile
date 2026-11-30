@@ -157,6 +157,6 @@ describe('template filters (GT-217)', () => {
   });
 
   test('a tag this build does not know is dropped, the rest kept in TEMPLATE_TAGS order', () => {
-    expect(knownTemplateTags(['hybrid', 'beginner', 'upper'])).toEqual(['upper', 'hybrid']);
+    expect(knownTemplateTags(['hybrid', 'home', 'upper'])).toEqual(['upper', 'hybrid']);
   });
 });

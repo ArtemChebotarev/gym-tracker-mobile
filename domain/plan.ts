@@ -41,7 +41,23 @@ export type MesoTemplateSource = 'catalog' | 'custom';
  * catalog migration, never a new column (Artem, 05.11.2026). A value is never renamed or removed
  * once shipped: databases already hold it.
  */
-export const TEMPLATE_TAGS = ['full-body', 'upper', 'lower', 'hybrid'] as const;
+export const TEMPLATE_TAGS = [
+  'full-body',
+  'upper',
+  'lower',
+  // GT-265: narrow focuses next to the broad ones. A template that prioritizes arms is tagged both
+  // `upper` and `arms`, so it shows under either filter (Artem, 30.11.2026).
+  'arms',
+  'chest-shoulders',
+  'quads',
+  'glutes',
+  'abs',
+  'hybrid',
+  // GT-265: the level, one per catalog template.
+  'beginner',
+  'intermediate',
+  'advanced',
+] as const;
 
 export type TemplateTag = (typeof TEMPLATE_TAGS)[number];
 
@@ -49,13 +65,21 @@ export type TemplateTag = (typeof TEMPLATE_TAGS)[number];
  * The filter a tag belongs to. Within one filter any selected tag lets a template through (Upper
  * *or* Lower); across filters every one has to (Lower *and* Hybrid) — see `matchesTemplateFilters`.
  */
-export type TemplateTagGroup = 'focus' | 'style';
+export type TemplateTagGroup = 'focus' | 'style' | 'level';
 
 export const TEMPLATE_TAG_GROUP: Readonly<Record<TemplateTag, TemplateTagGroup>> = {
   'full-body': 'focus',
   upper: 'focus',
   lower: 'focus',
+  arms: 'focus',
+  'chest-shoulders': 'focus',
+  quads: 'focus',
+  glutes: 'focus',
+  abs: 'focus',
   hybrid: 'style',
+  beginner: 'level',
+  intermediate: 'level',
+  advanced: 'level',
 };
 
 /**

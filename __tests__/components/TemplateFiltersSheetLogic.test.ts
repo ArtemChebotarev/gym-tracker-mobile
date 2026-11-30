@@ -1,7 +1,11 @@
 import {
   dayOptionRows,
+  BROAD_FOCUS_OPTIONS,
   FOCUS_TAGS,
-  focusOptionRows,
+  MUSCLE_FOCUS_OPTIONS,
+  muscleOptionRows,
+  LEVEL_TAGS,
+  tagOptionRows,
   optionRows,
   isHybridOnly,
   setHybridOnly,
@@ -12,8 +16,30 @@ import {
 } from '@components/TemplateFiltersSheetLogic';
 
 describe('TemplateFiltersSheetLogic (GT-217)', () => {
-  test('Focus offers Full body, Upper body and Lower body, in that order', () => {
-    expect(FOCUS_TAGS).toEqual(['full-body', 'upper', 'lower']);
+  test('Focus offers the broad focuses, then the narrow ones (GT-265), in that order', () => {
+    expect(FOCUS_TAGS).toEqual([
+      'full-body',
+      'upper',
+      'lower',
+      'arms',
+      'chest-shoulders',
+      'quads',
+      'glutes',
+      'abs',
+    ]);
+  });
+
+  test('the broad focuses go under Focus, the narrow ones under Muscles, two to a row (GT-265)', () => {
+    expect(BROAD_FOCUS_OPTIONS).toEqual(['full-body', 'upper', 'lower']);
+    expect(muscleOptionRows(MUSCLE_FOCUS_OPTIONS)).toEqual([
+      ['arms', 'chest-shoulders'],
+      ['quads', 'glutes'],
+      ['abs'],
+    ]);
+  });
+
+  test('Level offers Beginner, Intermediate and Advanced, in that order (GT-265)', () => {
+    expect(LEVEL_TAGS).toEqual(['beginner', 'intermediate', 'advanced']);
   });
 
   test('toggling adds a value, and taking the last one away clears the field', () => {
@@ -56,7 +82,7 @@ describe('TemplateFiltersSheetLogic (GT-217)', () => {
 
   test('days go four to a row, focus three', () => {
     expect(dayOptionRows([2, 3, 4, 5, 6])).toEqual([[2, 3, 4, 5], [6]]);
-    expect(focusOptionRows(['full-body', 'upper', 'lower', 'hybrid'])).toEqual([
+    expect(tagOptionRows(['full-body', 'upper', 'lower', 'hybrid'])).toEqual([
       ['full-body', 'upper', 'lower'],
       ['hybrid'],
     ]);

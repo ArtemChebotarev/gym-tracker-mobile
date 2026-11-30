@@ -22,12 +22,28 @@ function renderSheet(overrides: Partial<TemplateFiltersSheetProps> = {}) {
 }
 
 describe('TemplateFiltersSheet (GT-217)', () => {
-  test('offers days, focus and hybrid, and explains the word Hybrid', () => {
+  test('offers days, focus, level and hybrid, and explains the word Hybrid', () => {
     renderSheet();
 
-    for (const label of ['2 days', '4 days', '5 days', 'Full body', 'Upper body', 'Lower body']) {
+    for (const label of [
+      '2 days',
+      '4 days',
+      '5 days',
+      'Full body',
+      'Upper body',
+      'Lower body',
+      'Arms',
+      'Chest & shoulders',
+      'Quads',
+      'Glutes',
+      'Abs',
+      'Beginner',
+      'Intermediate',
+      'Advanced',
+    ]) {
       expect(screen.getByRole('button', { name: label })).toBeTruthy();
     }
+    expect(screen.getByText('Muscles')).toBeTruthy();
     expect(screen.getByText('Hybrid only')).toBeTruthy();
     expect(
       screen.getByText(/Hybrid mixes strength with power, boxing or movement work/),
@@ -41,6 +57,8 @@ describe('TemplateFiltersSheet (GT-217)', () => {
     expect(props.onChangeFilters).toHaveBeenLastCalledWith({ tags: ['upper'], dayCounts: [4] });
     fireEvent.press(screen.getByRole('button', { name: 'Lower body' }));
     expect(props.onChangeFilters).toHaveBeenLastCalledWith({ tags: ['upper', 'lower'] });
+    fireEvent.press(screen.getByRole('button', { name: 'Advanced' }));
+    expect(props.onChangeFilters).toHaveBeenLastCalledWith({ tags: ['upper', 'advanced'] });
     expect(props.onApply).not.toHaveBeenCalled();
   });
 

@@ -192,6 +192,15 @@ export const EXERCISE_CATALOG: readonly Unsaved<Exercise>[] = [
     equipment: 'machine',
     isHidden: false,
   },
+  // GT-265: decided for the catalog with the new templates (Artem, 26.11.2026).
+  {
+    id: toExerciseId('upright-row-cable'),
+    name: 'Upright Row',
+    muscleGroup: 'shoulders',
+    source: 'catalog',
+    equipment: 'cable',
+    isHidden: false,
+  },
   // Triceps
   {
     id: toExerciseId('triceps-pushdown-cable'),
@@ -297,6 +306,15 @@ export const EXERCISE_CATALOG: readonly Unsaved<Exercise>[] = [
     muscleGroup: 'back',
     source: 'catalog',
     equipment: 'bodyweight-weighted',
+    isHidden: false,
+  },
+  // GT-265: underhand grip — its own exercise, not a Pull Up variant (Artem, 26.11.2026).
+  {
+    id: toExerciseId('chin-up-bodyweight'),
+    name: 'Chin Up',
+    muscleGroup: 'back',
+    source: 'catalog',
+    equipment: 'bodyweight',
     isHidden: false,
   },
   {
@@ -459,6 +477,15 @@ export const EXERCISE_CATALOG: readonly Unsaved<Exercise>[] = [
     muscleGroup: 'biceps',
     source: 'catalog',
     equipment: 'dumbbell',
+    isHidden: false,
+  },
+  // GT-265: its own exercise rather than Bicep Curl (barbell) (Artem, 26.11.2026).
+  {
+    id: toExerciseId('ez-curl-barbell'),
+    name: 'EZ Curl',
+    muscleGroup: 'biceps',
+    source: 'catalog',
+    equipment: 'barbell',
     isHidden: false,
   },
 
@@ -667,6 +694,23 @@ export const EXERCISE_CATALOG: readonly Unsaved<Exercise>[] = [
     muscleGroup: 'glutes',
     source: 'catalog',
     equipment: 'barbell',
+    isHidden: false,
+  },
+  // GT-265: the machine and Smith variants next to the barbell one (Artem, 26.11.2026).
+  {
+    id: toExerciseId('hip-thrust-machine'),
+    name: 'Hip Thrust',
+    muscleGroup: 'glutes',
+    source: 'catalog',
+    equipment: 'machine',
+    isHidden: false,
+  },
+  {
+    id: toExerciseId('smith-hip-thrust-machine'),
+    name: 'Smith Machine Hip Thrust',
+    muscleGroup: 'glutes',
+    source: 'catalog',
+    equipment: 'machine',
     isHidden: false,
   },
   {

@@ -248,11 +248,11 @@ describe('the templates the migrations put in the database', () => {
   });
 
   test('a tag this build does not know is dropped on read, not shown or thrown on (GT-217)', async () => {
-    // A database written by a newer build — one that ships, say, a `beginner` tag — opened by this one.
+    // A database written by a newer build — one that ships, say, a `home` tag — opened by this one.
     const { db, close } = await migratedTestDatabase();
     await db.run(
       sql.raw(
-        `UPDATE meso_template SET tags = '["beginner","full-body"]' WHERE id = 'upper-lower'`,
+        `UPDATE meso_template SET tags = '["home","full-body"]' WHERE id = 'upper-lower'`,
       ),
     );
 
@@ -272,6 +272,8 @@ describe('the templates the migrations put in the database', () => {
       // GT-217: every catalog template says what it is and has a focus to be filtered by.
       expect(template.description?.trim()).toBeTruthy();
       expect(template.tags?.some((tag) => TEMPLATE_TAG_GROUP[tag] === 'focus')).toBe(true);
+      // GT-265: and exactly one level.
+      expect(template.tags?.filter((tag) => TEMPLATE_TAG_GROUP[tag] === 'level')).toHaveLength(1);
       expect(template.source).toBe('catalog');
       expect(template.isHidden).toBe(false);
       template.weekPlan.days.forEach((day, index) => {

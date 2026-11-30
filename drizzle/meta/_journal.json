@@ -99,6 +99,13 @@
       "when": 1795719902760,
       "tag": "0013_mesocycle_weight_unit",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796036596321,
+      "tag": "0014_more_templates",
+      "breakpoints": true
     }
   ]
 }

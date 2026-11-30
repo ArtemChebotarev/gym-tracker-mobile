@@ -205,6 +205,7 @@ describe('the app’s own migrations', () => {
       '0011_template_tags': 1793873246480,
       '0012_catalog_template_tags': 1793873297036,
       '0013_mesocycle_weight_unit': 1795719902760,
+      '0014_more_templates': 1796036596321,
     });
   });
 

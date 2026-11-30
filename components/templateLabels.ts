@@ -46,7 +46,15 @@ const TAG_LABELS: Record<TemplateTag, string> = {
   'full-body': 'Full body',
   upper: 'Upper body',
   lower: 'Lower body',
+  arms: 'Arms',
+  'chest-shoulders': 'Chest & shoulders',
+  quads: 'Quads',
+  glutes: 'Glutes',
+  abs: 'Abs',
   hybrid: 'Hybrid',
+  beginner: 'Beginner',
+  intermediate: 'Intermediate',
+  advanced: 'Advanced',
 };
 
 /** A template tag as the list, the filter row and the Filters sheet name it (GT-217). */
