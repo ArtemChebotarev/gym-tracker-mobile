@@ -31,27 +31,20 @@ export function buildSourceWeekOptions(
   mesocycle: Pick<Mesocycle, 'id' | 'lengthWeeks'>,
   sessions: readonly Session[],
 ): SourceWeekOption[] {
-  const byWeek = new Map<number, SourceWeekOption>();
+  const byWeek = new Map<number, Session[]>();
 
   for (const session of sessions) {
     if (session.mesoId !== mesocycle.id) continue;
     if (isDeloadWeek(mesocycle.lengthWeeks, session.weekNumber)) continue;
-
-    const option = byWeek.get(session.weekNumber) ?? {
-      weekNumber: session.weekNumber,
-      completedCount: 0,
-      sessionCount: 0,
-    };
-    byWeek.set(session.weekNumber, {
-      weekNumber: session.weekNumber,
-      // `completed` only, not every final status: a skipped workout is a workout that didn't
-      // happen, and counting it would make `4 of 4 workouts` mean two different things.
-      completedCount: option.completedCount + (session.status === 'completed' ? 1 : 0),
-      sessionCount: option.sessionCount + 1,
-    });
+    byWeek.set(session.weekNumber, [...(byWeek.get(session.weekNumber) ?? []), session]);
   }
 
-  return [...byWeek.values()].sort((a, b) => a.weekNumber - b.weekNumber);
+  return [...byWeek.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([weekNumber, week]) => ({
+      weekNumber,
+      days: [...week].sort((a, b) => a.dayNumber - b.dayNumber).map((session) => session.status),
+    }));
 }
 
 /**

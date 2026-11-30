@@ -52,18 +52,21 @@ describe('buildSourceWeekOptions', () => {
       session(4, 2, 'planned'),
     ]);
 
-    expect(options).toEqual([{ weekNumber: 4, completedCount: 0, sessionCount: 2 }]);
+    expect(options).toEqual([{ weekNumber: 4, days: ['planned', 'planned'] }]);
   });
 
-  test('counts completed sessions only — a skipped workout did not happen', () => {
+  // GT-230: the tile draws one mark per day, so each day keeps its own status, in day order.
+  test('keeps what became of each day, in day order', () => {
     const options = buildSourceWeekOptions(SOURCE, [
-      session(3, 1, 'completed'),
-      session(3, 2, 'skipped'),
-      session(3, 3, 'in_progress'),
       session(3, 4, 'completed'),
+      session(3, 2, 'skipped'),
+      session(3, 1, 'completed'),
+      session(3, 3, 'abandoned'),
     ]);
 
-    expect(options).toEqual([{ weekNumber: 3, completedCount: 2, sessionCount: 4 }]);
+    expect(options).toEqual([
+      { weekNumber: 3, days: ['completed', 'skipped', 'abandoned', 'completed'] },
+    ]);
   });
 
   test('ignores sessions of another mesocycle', () => {
@@ -72,7 +75,7 @@ describe('buildSourceWeekOptions', () => {
       session(2, 2, 'completed', 'meso-other'),
     ]);
 
-    expect(options).toEqual([{ weekNumber: 2, completedCount: 1, sessionCount: 1 }]);
+    expect(options).toEqual([{ weekNumber: 2, days: ['completed'] }]);
   });
 
   test('sorts ascending by week number, whatever order the sessions arrive in', () => {

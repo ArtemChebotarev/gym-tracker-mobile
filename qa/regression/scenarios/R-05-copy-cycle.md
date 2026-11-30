@@ -8,7 +8,7 @@ does not matter.
 ## Steps
 
 1. On the Cycles tab tap the "+" in the header, tap "Copy a cycle", then "Next".
-2. On the source-week step look at what is selected; then open the week dropdown.
+2. On the source-week step look at the cycle field, the line under it, and the week tiles.
 3. Keep the defaults and tap "Continue" through the name/length/days step and the days & exercises
    step to the review, and tap "Save cycle".
 4. Start the new cycle (R-07 part 1 steps 1–2).
@@ -16,8 +16,11 @@ does not matter.
 
 ## Expect
 
-- Step 2: cycle A is selected with its last working week, Week 3, showing 2 of 2 workouts done.
-  The dropdown offers Weeks 1–3 only — the deload week is not offered.
+- Step 2: cycle A is selected, with the dates it ran under it (from its start to the day it was
+  finished). The weeks are tiles, newest on top: Week 3, Week 2, Week 1 — the deload week is not
+  among them. Week 3 is selected. Each tile has one small square per day (filled for a trained
+  day, crossed out for a skipped one) and says the same in words, e.g. "2 of 2 done". A cycle that
+  was stopped rather than finished shows "(Stopped)" after its name.
 - Step 3: the name defaults to cycle A's name with " 2" appended; days and exercises are those of
   cycle A's Week 3, including any set added in R-20. The days step has a ⇅ in front of "Day 1"
   and no coachmark on it (it was closed in R-03).

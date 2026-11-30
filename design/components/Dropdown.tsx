@@ -24,7 +24,7 @@ import {
   View,
 } from 'react-native';
 import type { AnchorRect } from '../popoverLayout';
-import { BORDER_WIDTHS, COLORS, OPACITY, RADII, SIZES, SPACING, TYPOGRAPHY } from '../tokens';
+import { BORDER_WIDTHS, COLORS, OPACITY, RADII, SHADOWS, SIZES, SPACING, TYPOGRAPHY } from '../tokens';
 import { circle } from '../shapes';
 import { fieldStyles } from './fieldStyles';
 
@@ -148,15 +148,7 @@ export function Dropdown({ label, options, value, onChange, placeholder, error }
         onPress={() => open(false)}
         style={[fieldStyles.box, hasError && fieldStyles.boxError, styles.trigger]}
       >
-        <View style={styles.triggerValue}>
-          {selectedOption?.dotColor !== undefined && (
-            <View style={[styles.dot, { backgroundColor: selectedOption.dotColor }]} />
-          )}
-          <Text style={selectedOption !== undefined ? styles.value : styles.placeholder}>
-            {selectedOption?.label ?? placeholder ?? ''}
-          </Text>
-        </View>
-        <Text style={styles.chevron}>{isOpen ? '︿' : '﹀'}</Text>
+        <TriggerContent option={selectedOption} placeholder={placeholder} isOpen={isOpen} />
       </Pressable>
       {hasError && <Text style={fieldStyles.error}>{error}</Text>}
 
@@ -175,6 +167,22 @@ export function Dropdown({ label, options, value, onChange, placeholder, error }
           style={styles.backdrop}
           onPress={handleBackdropPress}
         />
+        {/* The field stays lit above the dimmed screen, so the list reads as coming out of it. A
+            picture only: a tap on it lands on the backdrop and closes the list. */}
+        {anchor !== null && (
+          <View
+            pointerEvents="none"
+            style={[
+              fieldStyles.box,
+              hasError && fieldStyles.boxError,
+              styles.trigger,
+              styles.litTrigger,
+              { left: anchor.x, top: anchor.y, width: anchor.width, height: anchor.height },
+            ]}
+          >
+            <TriggerContent option={selectedOption} placeholder={placeholder} isOpen />
+          </View>
+        )}
         <View
           pointerEvents="box-none"
           style={placement === null ? styles.centered : styles.anchored}
@@ -221,6 +229,31 @@ export function Dropdown({ label, options, value, onChange, placeholder, error }
   );
 }
 
+/** What the field shows: the chosen option — its dot, its label — or the placeholder, and the chevron. */
+function TriggerContent({
+  option,
+  placeholder,
+  isOpen,
+}: {
+  option: DropdownOption | undefined;
+  placeholder: string | undefined;
+  isOpen: boolean;
+}) {
+  return (
+    <>
+      <View style={styles.triggerValue}>
+        {option?.dotColor !== undefined && (
+          <View style={[styles.dot, { backgroundColor: option.dotColor }]} />
+        )}
+        <Text style={option !== undefined ? styles.value : styles.placeholder}>
+          {option?.label ?? placeholder ?? ''}
+        </Text>
+      </View>
+      <Text style={styles.chevron}>{isOpen ? '︿' : '﹀'}</Text>
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
   trigger: {
     flexDirection: 'row',
@@ -244,8 +277,15 @@ const styles = StyleSheet.create({
     fontSize: TYPOGRAPHY['type/caption'].fontSize,
     color: COLORS['text/faint'],
   },
+  // The screen under an open list is dimmed, the way it is under a sheet: a list floating over
+  // cards on an undimmed screen ran into a selected card under it (Flow C's week tiles, Artem,
+  // 30.11.2026, GT-230).
   backdrop: {
     ...StyleSheet.absoluteFill,
+    backgroundColor: COLORS['overlay/scrim'],
+  },
+  litTrigger: {
+    position: 'absolute',
   },
   // The list is placed by `top`/`bottom`/`left`/`width` from the measured trigger; this wrapper
   // only has to let the touches outside it through to the backdrop.
@@ -266,10 +306,13 @@ const styles = StyleSheet.create({
     // screen. The half-row is deliberate: a visibly cut-off row is a stronger "there's more,
     // scroll" affordance than a clean break at a whole row boundary.
     maxHeight: SIZES['size/dropdown-panel'],
-    backgroundColor: COLORS['surface/card'],
+    // A plate floating over the dimmed screen, like a Popover's: lighter than a card, lifted by its
+    // shadow (GT-230).
+    backgroundColor: COLORS['surface/popover'],
     borderWidth: BORDER_WIDTHS['border/default'],
     borderColor: COLORS['border/default'],
     borderRadius: RADII['radius/field'],
+    ...SHADOWS['shadow/overlay'],
   },
   option: {
     flexDirection: 'row',

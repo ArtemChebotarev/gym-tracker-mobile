@@ -1,11 +1,13 @@
 import type { Mesocycle } from '@domain/mesocycle';
 import { defaultProgressionSettings } from '@domain/mesocycle';
 import {
-  formatWeekWorkouts,
+  formatCyclePeriod,
+  formatWeekSummary,
   sourceWeekKey,
   SOURCE_WEEK_HINT,
   toMesocycleOptions,
-  toWeekOptions,
+  weekDayMarks,
+  weeksNewestFirst,
 } from '@components/MesoSourceWeekStepLogic';
 import { STAMPS } from '../fixtures/stamps';
 
@@ -34,25 +36,76 @@ describe('toMesocycleOptions', () => {
   });
 });
 
-describe('toWeekOptions', () => {
-  test('puts the week and its workouts on the one line a dropdown row has', () => {
-    expect(toWeekOptions([{ weekNumber: 3, completedCount: 2, sessionCount: 4 }])).toEqual([
-      { value: '3', label: 'Week 3 · 2 of 4 workouts' },
-    ]);
-  });
-
-  // DoD: a week with nothing trained is offered like any other, and says so rather than hiding it.
-  test('offers an untrained week and shows it as 0 of N', () => {
-    expect(toWeekOptions([{ weekNumber: 4, completedCount: 0, sessionCount: 3 }])).toEqual([
-      { value: '4', label: 'Week 4 · 0 of 3 workouts' },
-    ]);
+describe('toMesocycleOptions, a stopped block (GT-230)', () => {
+  test('says it was stopped in its name', () => {
+    expect(
+      toMesocycleOptions([{ ...mesocycle('meso-3', 'Push/Pull'), status: 'abandoned' }]),
+    ).toEqual([{ value: 'meso-3', label: 'Push/Pull (Stopped)' }]);
   });
 });
 
-describe('formatWeekWorkouts', () => {
-  test('is singular for a one-day week', () => {
-    expect(formatWeekWorkouts({ weekNumber: 1, completedCount: 1, sessionCount: 1 })).toBe(
-      '1 of 1 workout',
+describe('formatCyclePeriod', () => {
+  test('from Start to the end, without years inside one year', () => {
+    expect(
+      formatCyclePeriod({ startDate: '2026-09-01T08:00:00', completedAt: '2026-10-07T19:00:00' }),
+    ).toBe('1 Sep – 7 Oct');
+  });
+
+  test('with both years when the block crosses New Year', () => {
+    expect(
+      formatCyclePeriod({ startDate: '2025-12-15T08:00:00', completedAt: '2026-01-20T19:00:00' }),
+    ).toBe('15 Dec 2025 – 20 Jan 2026');
+  });
+
+  test('nothing when a date is missing', () => {
+    expect(formatCyclePeriod({ startDate: '2026-09-01T08:00:00' })).toBeUndefined();
+  });
+});
+
+describe('weeksNewestFirst', () => {
+  test('puts the newest week on top', () => {
+    const weeks = [1, 2, 3].map((weekNumber) => ({ weekNumber, days: ['completed' as const] }));
+    expect(weeksNewestFirst(weeks).map((week) => week.weekNumber)).toEqual([3, 2, 1]);
+  });
+});
+
+describe('weekDayMarks', () => {
+  test("draws days in the overview grid's three looks", () => {
+    expect(
+      weekDayMarks({ weekNumber: 1, days: ['completed', 'skipped', 'abandoned', 'planned'] }),
+    ).toEqual(['done', 'skip', 'left', 'left']);
+  });
+});
+
+describe('formatWeekSummary', () => {
+  test('a week trained in full', () => {
+    expect(formatWeekSummary({ weekNumber: 1, days: ['completed', 'completed'] })).toBe(
+      '2 of 2 done',
+    );
+  });
+
+  test('a week with skipped days', () => {
+    expect(
+      formatWeekSummary({
+        weekNumber: 3,
+        days: ['completed', 'skipped', 'completed', 'completed'],
+      }),
+    ).toBe('3 done · 1 skipped');
+  });
+
+  test('a week the block was stopped in', () => {
+    expect(
+      formatWeekSummary({
+        weekNumber: 6,
+        days: ['completed', 'abandoned', 'abandoned', 'abandoned'],
+      }),
+    ).toBe('1 done · 3 not reached');
+  });
+
+  // DoD: a week with nothing trained is offered like any other, and says so rather than hiding it.
+  test('an untrained week says so', () => {
+    expect(formatWeekSummary({ weekNumber: 4, days: ['skipped', 'skipped'] })).toBe(
+      '0 done · 2 skipped',
     );
   });
 });

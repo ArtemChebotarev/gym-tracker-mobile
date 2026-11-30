@@ -185,7 +185,7 @@ describe('CopyMesocycleRoute — step S', () => {
     expect(screen.getByText('Upper/Lower')).toBeTruthy();
     // Week 4 is the deload and week 3 is the last working week with sessions — untrained, and
     // chosen all the same.
-    expect(screen.getByText('Week 3 · 0 of 2 workouts')).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Week 3', selected: true })).toBeTruthy();
   });
 
   // Archiving hides a block everywhere, not just on the list it was archived from: the dropdown
@@ -211,7 +211,7 @@ describe('CopyMesocycleRoute — step S', () => {
     await readyToContinue();
 
     expect(screen.getByText('Push/Pull')).toBeTruthy();
-    expect(screen.getByText('Week 1 · 1 of 1 workout')).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Week 1', selected: true })).toBeTruthy();
   });
 
   test('switching the block resets the week to that block’s own default', async () => {
@@ -221,8 +221,8 @@ describe('CopyMesocycleRoute — step S', () => {
     fireEvent.press(screen.getByRole('button', { name: 'Cycle' }));
     fireEvent.press(screen.getByRole('button', { name: 'Push/Pull' }));
 
-    expect(await screen.findByText('Week 1 · 1 of 1 workout')).toBeTruthy();
-    expect(screen.queryByText(/Week 3/)).toBeNull();
+    expect(await screen.findByRole('radio', { name: 'Week 1', selected: true })).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: 'Week 3' })).toBeNull();
   });
 });
 
@@ -284,9 +284,7 @@ describe('CopyMesocycleRoute — prefilled draft', () => {
     fireEvent.changeText(screen.getByDisplayValue('Upper/Lower 2'), 'Block 7');
     fireEvent.press(screen.getByRole('button', { name: 'Back' }));
 
-    fireEvent.press(await screen.findByRole('button', { name: 'Week' }));
-    const weekTwo = screen.getAllByRole('button', { name: 'Week 2 · 2 of 2 workouts' });
-    fireEvent.press(weekTwo[weekTwo.length - 1]!);
+    fireEvent.press(await screen.findByRole('radio', { name: 'Week 2' }));
     await readyToContinue();
     fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
 

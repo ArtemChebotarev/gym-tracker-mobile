@@ -10,6 +10,9 @@
 // Where a ListRow navigates or toggles a fact, this one *chooses*: tapping selects, and moving on
 // is a separate action in the sheet's footer.
 //
+// A description may carry something drawn before it on the same line (`descriptionAccessory`) —
+// Flow C's week tiles put a row of day marks there (08.8, GT-230). The card stays its one height.
+//
 // A disabled card dims its well, title and radio, and leaves the description at full strength: it
 // is what says why the card is off (08.8, `Copy a cycle` with nothing to copy), and a dimmed reason
 // can't be read on a phone.
@@ -29,6 +32,8 @@ export type OptionCardProps = {
   icon?: ReactNode;
   /** The option exists but can't be chosen now; the description should say why. */
   disabled?: boolean;
+  /** Drawn before the description, on its line — DayMarks on a week tile. */
+  descriptionAccessory?: ReactNode;
 };
 
 export function OptionCard({
@@ -38,6 +43,7 @@ export function OptionCard({
   onPress,
   icon,
   disabled = false,
+  descriptionAccessory,
 }: OptionCardProps) {
   return (
     <Pressable
@@ -57,9 +63,18 @@ export function OptionCard({
       )}
       <View style={styles.text}>
         <Text style={[styles.title, disabled && styles.dimmed]}>{title}</Text>
-        <Text style={styles.description} numberOfLines={2}>
-          {description}
-        </Text>
+        {descriptionAccessory === undefined ? (
+          <Text style={styles.description} numberOfLines={2}>
+            {description}
+          </Text>
+        ) : (
+          <View style={styles.descriptionRow}>
+            {descriptionAccessory}
+            <Text style={[styles.description, styles.descriptionBeside]} numberOfLines={1}>
+              {description}
+            </Text>
+          </View>
+        )}
       </View>
       <View style={[styles.radio, selected && styles.selectedRadio, disabled && styles.dimmed]}>
         {selected && <View style={styles.radioDot} />}
@@ -122,6 +137,15 @@ const styles = StyleSheet.create({
   description: {
     ...TYPOGRAPHY['type/meta'],
     color: COLORS['text/secondary'],
+  },
+  descriptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING['space/gap'],
+    marginTop: SPACING['space/gap-tight'],
+  },
+  descriptionBeside: {
+    flexShrink: 1,
   },
   radio: {
     ...circle(SIZES['size/radio']),

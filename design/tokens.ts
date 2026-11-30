@@ -358,6 +358,10 @@ export const SIZES = {
   /** OptionCard: the radio ring on its right, and the dot inside it when selected. */
   'size/radio': 22,
   'size/radio-dot': 12,
+  /**
+   * DayMarks: one small square per workout of a week — Flow C's week tiles (08.8, GT-230).
+   */
+  'size/day-mark': 18,
   /** Set row: the target indicator column. */
   'size/indicator-column': 24,
   /** Template preview row: the slot's number column (08.10, `1 • Chest`). */
