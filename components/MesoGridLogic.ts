@@ -1,5 +1,7 @@
 // Pure helpers behind components/MesoGrid.tsx — see the code-style skill.
 
+import type { DayMarkLook } from '@design/components/DayMarks';
+import type { SessionStatus } from '@domain/execution';
 import type { MesoGridCell, MesoGridCellStatus } from '@domain/mesoGrid';
 
 /**
@@ -17,9 +19,15 @@ import type { MesoGridCell, MesoGridCellStatus } from '@domain/mesoGrid';
  *   abandoned day — one Stop closed before anyone got to it (136) — is as empty as either. `Skip`
  *   stays for a day the user passed on themselves.
  */
-export type MesoGridCellLook = 'done' | 'skip' | 'left';
+export type MesoGridCellLook = DayMarkLook;
 
-export function mesoGridCellLook(cell: Pick<MesoGridCell, 'status'>): MesoGridCellLook {
+/**
+ * Takes a session's own status as well as a cell's: Flow C's week tiles draw a finished block's
+ * days with the same three looks (08.8, GT-230), straight from its sessions.
+ */
+export function mesoGridCellLook(
+  cell: Pick<MesoGridCell, 'status'> | { status: SessionStatus },
+): MesoGridCellLook {
   if (cell.status === 'completed') {
     return 'done';
   }

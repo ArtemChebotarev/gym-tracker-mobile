@@ -368,7 +368,7 @@ describe('listSourceWeeks', () => {
 
     // The source block has sessions in weeks 3 and 6 only; 6 is its deload.
     await expect(listSourceWeeks(SOURCE_ID, deps)).resolves.toEqual([
-      { weekNumber: 3, completedCount: 1, sessionCount: 2 },
+      { weekNumber: 3, days: ['completed', 'planned'] },
     ]);
   });
 
@@ -380,8 +380,7 @@ describe('listSourceWeeks', () => {
 
     const [week] = await listSourceWeeks(SOURCE_ID, deps);
 
-    expect(week?.completedCount).toBe(1);
-    expect(week?.sessionCount).toBe(2);
+    expect(week?.days).toEqual(['completed', 'planned']);
   });
 
   test('rejects a mesocycle that does not exist', async () => {

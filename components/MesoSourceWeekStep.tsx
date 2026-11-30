@@ -1,6 +1,8 @@
 // Step S of the mesocycle editor, Flow C — copy a week (04 · Meso Creation Flows, "Flow C") —
-// see 08.8 · Редактор мезоцикла — Flow C, "Шаг S — Source week". Two dropdowns and a line of
-// explanation: which finished block, and which of its weeks.
+// see 08.8 · Редактор мезоцикла — Flow C, "Шаг S — Source week". Which finished block — a
+// dropdown, with when it ran under it — and which of its weeks: one tile per week, newest on top,
+// each showing what became of its days, so the week to copy is picked from what was actually
+// trained (GT-230, replacing a second dropdown that said only `M of K workouts`).
 //
 // Both fields open already answered — the newest finished block and its last working week — so
 // the ordinary way through this step is one tap on Continue (decided 23.09.2026, replacing a list
@@ -18,17 +20,23 @@
 // JSX/rendering only — styles live in MesoSourceWeekStepStyles.ts and the pure option/label
 // helpers in MesoSourceWeekStepLogic.ts, per the code-style skill.
 
-import { Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 
+import { DayMarks } from '@design/components/DayMarks';
 import { Dropdown } from '@design/components/Dropdown';
+import { fieldStyles } from '@design/components/fieldStyles';
+import { OptionCard, OptionCardGroup } from '@design/components/OptionCard';
 import type { Mesocycle } from '@domain/mesocycle';
 import type { SourceWeekOption } from '@domain/sourceWeek';
 
 import {
+  formatCyclePeriod,
+  formatWeekSummary,
   NO_SOURCE_WEEKS_HINT,
   SOURCE_WEEK_HINT,
   toMesocycleOptions,
-  toWeekOptions,
+  weekDayMarks,
+  weeksNewestFirst,
 } from './MesoSourceWeekStepLogic';
 import { styles } from './MesoSourceWeekStepStyles';
 
@@ -51,8 +59,10 @@ export function MesoSourceWeekStep({
   selectedWeekNumber,
   onChangeWeekNumber,
 }: MesoSourceWeekStepProps) {
+  const selected = mesocycles.find((mesocycle) => mesocycle.id === selectedMesoId);
+  const period = selected === undefined ? undefined : formatCyclePeriod(selected);
   return (
-    <View style={styles.content}>
+    <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
       <View style={styles.section}>
         <Dropdown
           label="Cycle"
@@ -61,26 +71,32 @@ export function MesoSourceWeekStep({
           onChange={onChangeMesoId}
           placeholder="Select a cycle"
         />
+        {period !== undefined && <Text style={styles.period}>{period}</Text>}
       </View>
 
-      {/* The week field is held back until its options are known rather than shown empty: an
-          enabled dropdown that opens onto nothing reads as a bug, and this resolves in a frame
-          or two off a local database. */}
+      {/* The weeks are held back until they are known rather than shown empty; this resolves in
+          a frame or two off a local database. */}
       {weeks !== undefined &&
         (weeks.length === 0 ? (
           <Text style={styles.emptyHint}>{NO_SOURCE_WEEKS_HINT}</Text>
         ) : (
           <View style={styles.section}>
-            <Dropdown
-              label="Week"
-              options={toWeekOptions(weeks)}
-              value={selectedWeekNumber === undefined ? undefined : String(selectedWeekNumber)}
-              onChange={(value) => onChangeWeekNumber(Number(value))}
-              placeholder="Select a week"
-            />
+            <Text style={fieldStyles.label}>Week</Text>
+            <OptionCardGroup>
+              {weeksNewestFirst(weeks).map((week) => (
+                <OptionCard
+                  key={week.weekNumber}
+                  title={`Week ${week.weekNumber}`}
+                  description={formatWeekSummary(week)}
+                  descriptionAccessory={<DayMarks marks={weekDayMarks(week)} />}
+                  selected={week.weekNumber === selectedWeekNumber}
+                  onPress={() => onChangeWeekNumber(week.weekNumber)}
+                />
+              ))}
+            </OptionCardGroup>
             <Text style={styles.hint}>{SOURCE_WEEK_HINT}</Text>
           </View>
         ))}
-    </View>
+    </ScrollView>
   );
 }
