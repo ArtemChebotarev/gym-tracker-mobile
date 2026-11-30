@@ -1,6 +1,7 @@
 import { withProgressionSettingsDefaults } from '@domain/mesocycleConverters';
 import type { RestBetweenSets } from '@domain/restTimer';
 import { DEFAULT_SIGNALS, type Signals } from '@domain/signals';
+import { NO_REVIEW_PROMPT, type ReviewPromptState } from '@domain/storeReview';
 import type { Settings, SettingsRepository } from '@repositories/settings';
 import { eq } from 'drizzle-orm';
 
@@ -38,6 +39,7 @@ export class SqliteSettingsRepository implements SettingsRepository {
           },
           getReadySec: row.getReadySeconds,
           signals: { sound: row.signalSound, vibration: row.signalVibration },
+          reviewPrompt: row.reviewPrompt,
         }
       : DEFAULT_SETTINGS;
     return {
@@ -50,13 +52,15 @@ export class SqliteSettingsRepository implements SettingsRepository {
   }
 
   async write(current: Settings): Promise<Settings> {
-    const { restBetweenSets, getReadySec, signals, ...rest } = current;
+    const { restBetweenSets, getReadySec, signals, reviewPrompt, ...rest } = current;
     // A backup exported before GT-87 has no rest timer, though its schema stamp is this build's:
     // restored, it gets the setting as it ships rather than a write the columns refuse.
     const timer: RestBetweenSets =
       (restBetweenSets as RestBetweenSets | undefined) ?? DEFAULT_REST_BETWEEN_SETS;
     // The same for one exported before GT-172, which has no signals.
     const { sound, vibration } = (signals as Signals | undefined) ?? DEFAULT_SIGNALS;
+    // And for one exported before GT-245, which has never asked for a rating.
+    const prompt = (reviewPrompt as ReviewPromptState | undefined) ?? NO_REVIEW_PROMPT;
     const row = {
       id: SETTINGS_ROW_ID,
       ...rest,
@@ -65,6 +69,7 @@ export class SqliteSettingsRepository implements SettingsRepository {
       getReadySeconds: getReadySec,
       signalSound: sound,
       signalVibration: vibration,
+      reviewPrompt: prompt,
     };
     await runQuery(() =>
       this.db

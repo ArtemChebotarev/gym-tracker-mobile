@@ -31,6 +31,8 @@ const DEFAULT_REST_BETWEEN_SETS: Settings['restBetweenSets'] = { enabled: true, 
 const DEFAULT_GET_READY_SEC = 5;
 // The signals (GT-172): sound and vibration, both on.
 const DEFAULT_SIGNALS: Settings['signals'] = { sound: true, vibration: true };
+// The rating prompt (GT-245): never asked.
+const NO_REVIEW_PROMPT: Settings['reviewPrompt'] = { count: 0 };
 
 export function describeSettingsContract(harness: RepositoryHarness): void {
   describe('SettingsRepository', () => {
@@ -45,6 +47,7 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
       expect(settings.restBetweenSets).toEqual(DEFAULT_REST_BETWEEN_SETS);
       expect(settings.getReadySec).toBe(DEFAULT_GET_READY_SEC);
       expect(settings.signals).toEqual(DEFAULT_SIGNALS);
+      expect(settings.reviewPrompt).toEqual(NO_REVIEW_PROMPT);
     });
 
     test('write persists settings that a later read returns', async () => {
@@ -70,6 +73,7 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
         restBetweenSets: { enabled: false, restSec: 90 },
         getReadySec: 8,
         signals: { sound: false, vibration: true },
+        reviewPrompt: { count: 1, lastAt: '2026-11-30T10:00:00.000Z', lastVersion: '1.1.0' },
       };
 
       await settingsRepo.write(written);
@@ -86,6 +90,7 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
         restBetweenSets: { ...DEFAULT_REST_BETWEEN_SETS },
         getReadySec: DEFAULT_GET_READY_SEC,
         signals: { ...DEFAULT_SIGNALS },
+        reviewPrompt: { ...NO_REVIEW_PROMPT },
       };
 
       await settingsRepo.write(written);
@@ -94,6 +99,7 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
       written.defaultProgressionSettings.minReps = 999;
       written.restBetweenSets.restSec = 5;
       written.signals.sound = false;
+      written.reviewPrompt.count = 3;
 
       await expect(settingsRepo.read()).resolves.toEqual({
         defaultProgressionSettings: { ...defaultProgressionSettings },
@@ -102,6 +108,7 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
         restBetweenSets: DEFAULT_REST_BETWEEN_SETS,
         getReadySec: DEFAULT_GET_READY_SEC,
         signals: DEFAULT_SIGNALS,
+        reviewPrompt: NO_REVIEW_PROMPT,
       });
     });
 
@@ -118,6 +125,7 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
         restBetweenSets: DEFAULT_REST_BETWEEN_SETS,
         getReadySec: DEFAULT_GET_READY_SEC,
         signals: DEFAULT_SIGNALS,
+        reviewPrompt: NO_REVIEW_PROMPT,
       });
 
       const settings = await settingsRepo.read();
@@ -176,6 +184,18 @@ export function describeSettingsContract(harness: RepositoryHarness): void {
       await expect(settingsRepo.read()).resolves.toMatchObject({
         getReadySec: 3,
         signals: DEFAULT_SIGNALS,
+      });
+    });
+
+    test('settings without the rating prompt — a backup from before it — write it as never asked', async () => {
+      const { settingsRepo } = repositories();
+      const { reviewPrompt: _omitted, ...legacy } = await settingsRepo.read();
+
+      await settingsRepo.write({ ...legacy, getReadySec: 3 } as Settings);
+
+      await expect(settingsRepo.read()).resolves.toMatchObject({
+        getReadySec: 3,
+        reviewPrompt: NO_REVIEW_PROMPT,
       });
     });
   });

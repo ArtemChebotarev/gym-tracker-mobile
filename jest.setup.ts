@@ -134,3 +134,13 @@ afterAll(() => {
     throw new Error(`console was called after a test had ended:\n${describeLogs(afterTests)}`);
   }
 });
+
+// expo-store-review asks StoreKit through a native module jest doesn't have; Today asks for a rating
+// when the Finish popup of a completed week closes (GT-245). No store to rate in stands in for every
+// test, so nothing is counted; usecases/storeReview's own test covers when it is time.
+jest.mock('expo-store-review', () => ({
+  isAvailableAsync: jest.fn(() => Promise.resolve(false)),
+  requestReview: jest.fn(() => Promise.resolve()),
+  storeUrl: jest.fn(() => null),
+  hasAction: jest.fn(() => Promise.resolve(false)),
+}));

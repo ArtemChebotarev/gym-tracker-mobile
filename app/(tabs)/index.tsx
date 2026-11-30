@@ -132,6 +132,7 @@ import { useMesocycles } from '@state/useMesocycles';
 import { useMarkOnboardingSeen, useOnboardingFlags } from '@state/useOnboardingFlags';
 import { useHideCeilingTip } from '@state/useHideCeilingTip';
 import { useSetNoHeavierAvailable } from '@state/useSetNoHeavierAvailable';
+import { useStoreReviewPrompt } from '@state/useStoreReviewPrompt';
 import { useLogRound, useSetRoundTime, useUnlogRound } from '@state/useRoundLogging';
 import { useLogSet, useUnlogSet } from '@state/useSetLogging';
 import { useSetBodyWeight } from '@state/useSetBodyWeight';
@@ -169,6 +170,7 @@ export default function TodayScreen() {
   const setNoHeavierAvailable = useSetNoHeavierAvailable();
   const hideCeilingTip = useHideCeilingTip();
   const finishSession = useFinishSession();
+  const storeReviewPrompt = useStoreReviewPrompt();
   const startRest = useRestTimerStore((s) => s.start);
   const stopRest = useRestTimerStore((s) => s.stop);
   const noteLogged = useRestTimerStore((s) => s.noteLogged);
@@ -583,6 +585,10 @@ export default function TodayScreen() {
 
   /** The Finish popup's button: it closes the popup, then does what it says. */
   function runFinishAction(action: FinishAction) {
+    // The rating prompt (GT-245) waits for the popup to go, and never over Finish cycle's confirm.
+    if (closedDay !== undefined && action !== 'finishCycle') {
+      storeReviewPrompt.mutate(closedDay.session);
+    }
     setClosedDay(undefined);
     if (action === 'nextWorkout' && model?.nextSessionId !== undefined) {
       router.navigate(workoutHref(model.nextSessionId));
