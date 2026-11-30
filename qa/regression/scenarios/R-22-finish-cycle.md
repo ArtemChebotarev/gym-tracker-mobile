@@ -18,7 +18,7 @@ Precondition: cycle A active, every workout done except Week 4 Day 2.
 - Step 2: a confirmation with "Cancel" and a confirm button. After Cancel the cycle is still
   active: it does not finish by itself.
 - Step 3: the Workout tab shows the cycle-complete empty state with "Finish cycle". After
-  confirming, the cycle moves to Completed.
+  confirming, the cycle moves to Completed, and the Workout tab changes at once — no relaunch.
 - Step 4: cycle A is in the completed section with its length and dates; there is no active
   section. The Workout tab shows the planned-cycle empty state while "Scratch test" from R-04 is
   planned, otherwise the first-or-next-cycle one.
