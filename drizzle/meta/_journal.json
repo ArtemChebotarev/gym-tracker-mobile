@@ -106,6 +106,13 @@
       "when": 1796036596321,
       "tag": "0014_more_templates",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796073384988,
+      "tag": "0015_settings_review_prompt",
+      "breakpoints": true
     }
   ]
 }

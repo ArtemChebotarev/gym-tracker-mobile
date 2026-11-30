@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `review_prompt` text DEFAULT '{"count":0}' NOT NULL;

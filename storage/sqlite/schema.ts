@@ -251,6 +251,12 @@ export const settings = sqliteTable('settings', {
   // off, both on by default — what the existing row gets.
   signalSound: integer('signal_sound', { mode: 'boolean' }).notNull().default(true),
   signalVibration: integer('signal_vibration', { mode: 'boolean' }).notNull().default(true),
+  // The App Store rating prompt (GT-245): how often the app has asked, and when. The existing row
+  // gets `{"count":0}` — nothing asked yet.
+  reviewPrompt: text('review_prompt', { mode: 'json' })
+    .notNull()
+    .$type<Settings['reviewPrompt']>()
+    .default({ count: 0 }),
 });
 
 /** The single settings row's id — see `settings`. */

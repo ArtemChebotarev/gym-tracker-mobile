@@ -206,6 +206,7 @@ describe('the app’s own migrations', () => {
       '0012_catalog_template_tags': 1793873297036,
       '0013_mesocycle_weight_unit': 1795719902760,
       '0014_more_templates': 1796036596321,
+      '0015_settings_review_prompt': 1796073384988,
     });
   });
 
@@ -315,6 +316,8 @@ describe('the app’s own migrations', () => {
         getReadySec: 5,
         // 0008 the signals, sound and vibration both on (GT-172).
         signals: { sound: true, vibration: true },
+        // 0015 the rating prompt, never asked (GT-245).
+        reviewPrompt: { count: 0 },
       });
     } finally {
       close();
