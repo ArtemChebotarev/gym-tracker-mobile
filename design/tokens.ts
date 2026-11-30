@@ -120,8 +120,12 @@ export const TYPOGRAPHY = {
     textTransform: 'uppercase',
   },
   'type/caption': { fontSize: 12, fontWeight: '400' },
-  /** The time left on the interval timer's screen, in its dial (10.1 FR-6; canvas 2.x). */
-  'type/timer-clock': { fontSize: 72, fontWeight: '400' },
+  /**
+   * The time left on the interval timer's screen, in its dial (10.1 FR-6; canvas 2.x), at the
+   * dial's full `size/timer-dial`. A dial drawn smaller to fit the screen scales it down with it
+   * (GT-263).
+   */
+  'type/timer-clock': { fontSize: 92, fontWeight: '400' },
   /** The time left on the interval timer's Live Activity, on the lock screen (canvas 2.6, GT-99). */
   'type/activity-clock': { fontSize: 40, fontWeight: '400' },
 } as const satisfies Record<string, TypographyValue>;
@@ -287,9 +291,11 @@ export const SIZES = {
   'size/timer-ring': 40,
   /**
    * The interval timer's full screen (10.1 FR-6; canvas 2.x, GT-96): the dial with the time in
-   * it, the round control under it (Pause / Resume), and one bar per round across the top.
+   * it, the round control under it (Pause / Resume), and one bar per round across the top. The
+   * dial is as large as the room between the phase and the controls lets it be, up to this
+   * (GT-263) — on a small iPhone the width or the height holds it smaller.
    */
-  'size/timer-dial': 280,
+  'size/timer-dial': 360,
   'size/timer-button': 72,
   'size/round-segment': 4,
   /**

@@ -82,12 +82,16 @@ export const styles = StyleSheet.create({
     fontSize: TYPOGRAPHY['type/footnote'].fontSize,
     color: COLORS['text/secondary'],
   },
-  dial: {
+  // The room between the phase and the controls; the dial and the line under it sit in its middle,
+  // the dial as large as the room lets it be (GT-263).
+  dialRoom: {
+    flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
     marginTop: SPACING['space/sheet'],
+    marginBottom: SPACING['space/sheet'],
   },
   time: {
-    fontSize: TYPOGRAPHY['type/timer-clock'].fontSize,
     fontWeight: TYPOGRAPHY['type/timer-clock'].fontWeight,
     fontVariant: ['tabular-nums'],
     color: COLORS['text/primary'],
@@ -106,7 +110,6 @@ export const styles = StyleSheet.create({
     color: COLORS['text/secondary'],
   },
   controls: {
-    marginTop: 'auto',
     gap: SPACING['space/row'],
     paddingBottom: SPACING['space/sheet'],
   },

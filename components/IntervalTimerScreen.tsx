@@ -25,7 +25,7 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@design/components/Button';
@@ -38,9 +38,15 @@ import { ChevronDownIcon } from '@design/icons/ChevronDownIcon';
 import { PauseIcon } from '@design/icons/PauseIcon';
 import { PlayIcon } from '@design/icons/PlayIcon';
 import { SkipIcon } from '@design/icons/SkipIcon';
-import { BORDER_WIDTHS, COLORS, ICON_SIZES, SIZES } from '@design/tokens';
+import { BORDER_WIDTHS, COLORS, ICON_SIZES } from '@design/tokens';
 
-import type { IntervalSummaryView, IntervalTimerView } from './IntervalTimerScreenLogic';
+import {
+  beforeLayout,
+  dialMetrics,
+  type DialSpace,
+  type IntervalSummaryView,
+  type IntervalTimerView,
+} from './IntervalTimerScreenLogic';
 import { RING_COLOR, SEGMENT_COLOR, styles, SWIPE } from './IntervalTimerScreenStyles';
 
 export type IntervalTimerScreenProps = {
@@ -133,6 +139,10 @@ function TimerBody({
   onMinimize,
 }: IntervalTimerScreenProps) {
   const [confirm, setConfirm] = useState<string | null>(null);
+  const window = useWindowDimensions();
+  const [room, setRoom] = useState<DialSpace | undefined>(undefined);
+  const [nextHeight, setNextHeight] = useState(0);
+  const dial = dialMetrics(room ?? beforeLayout(window.width), nextHeight);
 
   if (summary !== undefined) {
     return (
@@ -172,9 +182,12 @@ function TimerBody({
       />
       <Text style={[styles.phase, view.paused && styles.phasePaused]}>{view.phase}</Text>
       {view.pill !== undefined && <Text style={styles.pill}>{view.pill}</Text>}
-      <View style={styles.dial}>
+      <View
+        style={styles.dialRoom}
+        onLayout={(event) => setRoom(event.nativeEvent.layout)}
+      >
         <ProgressRing
-          size={SIZES['size/timer-dial']}
+          size={dial.size}
           strokeWidth={BORDER_WIDTHS['border/timer-dial']}
           progress={view.progress}
           {...(view.runsOutAt !== undefined ? { runsOutAt: view.runsOutAt } : {})}
@@ -182,13 +195,25 @@ function TimerBody({
           trackColor={COLORS['border/divider']}
           arcTestID="interval-timer-arc"
         >
-          <Text accessibilityRole="timer" style={[styles.time, view.paused && styles.timePaused]}>
+          <Text
+            accessibilityRole="timer"
+            style={[
+              styles.time,
+              { fontSize: dial.clockFontSize },
+              view.paused && styles.timePaused,
+            ]}
+          >
             {view.time}
           </Text>
           <Text style={styles.of}>{view.of}</Text>
         </ProgressRing>
+        <Text
+          style={styles.next}
+          onLayout={(event) => setNextHeight(event.nativeEvent.layout.height)}
+        >
+          {view.next}
+        </Text>
       </View>
-      <Text style={styles.next}>{view.next}</Text>
 
       <View style={styles.controls}>
         <View style={styles.roundControls}>
