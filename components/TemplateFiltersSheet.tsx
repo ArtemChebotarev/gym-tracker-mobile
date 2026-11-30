@@ -3,11 +3,12 @@
 // pieces as the exercise library's sheet — FilterSheet, FilterSection, FilterOption, Toggle — so the
 // two read and behave as one: a draft selection, `Reset` in the header, `Show N templates` below.
 //
-// Three groups, as Artem chose them (05.11.2026): how many days a week, the focus (Full body, Upper
-// body, Lower body), and Hybrid. Hybrid is a switch rather than an option, because it is a yes or
-// no, and its description is where the word is explained — the one place a new user meets it with
-// room for a sentence. No level and no place: a level belongs in a template's description, a place
-// was there for one friend.
+// Groups as Artem chose them (05.11.2026): how many days a week, the focus (Full body, Upper body,
+// Lower body, and since GT-265 the narrow ones — Arms, Chest & shoulders, Glutes, Abs), and Hybrid.
+// Hybrid is a switch rather than an option, because it is a yes or no, and its description is where
+// the word is explained — the one place a new user meets it with room for a sentence. GT-265 added
+// the level (Beginner, Intermediate, Advanced) once the catalog grew past what a list can show
+// without it (Artem, 26.11.2026). No place: it was there for one friend.
 //
 // Fully controlled like ExerciseFiltersSheet: the caller owns the draft and its live result count.
 //
@@ -18,14 +19,16 @@ import { View } from 'react-native';
 import { FilterOption } from '@design/components/FilterOption';
 import { FilterSection, FilterSheet } from '@design/components/FilterSheet';
 import { Toggle } from '@design/components/Toggle';
+import type { TemplateTag } from '@domain/plan';
 import type { TemplateFilters } from '@domain/templateListing';
 
 import { templateDayCountLabel, templateTagLabel } from './templateLabels';
 import {
   dayOptionRows,
+  tagOptionRows,
   focusOptionRows,
-  FOCUS_TAGS,
   isHybridOnly,
+  LEVEL_TAGS,
   setHybridOnly,
   templateApplyLabel,
   toggleDayCount,
@@ -44,6 +47,34 @@ export type TemplateFiltersSheetProps = {
   onApply: () => void;
   onClose: () => void;
 };
+
+/** One tag group's options, row by row: Focus or Level. */
+function TagOptions({
+  rows,
+  filters,
+  onChangeFilters,
+}: {
+  rows: readonly TemplateTag[][];
+  filters: TemplateFilters;
+  onChangeFilters: (filters: TemplateFilters) => void;
+}) {
+  return (
+    <View style={styles.optionRows}>
+      {rows.map((row) => (
+        <View key={row.join()} style={styles.optionRow}>
+          {row.map((tag) => (
+            <FilterOption
+              key={tag}
+              label={templateTagLabel(tag)}
+              selected={filters.tags?.includes(tag) ?? false}
+              onPress={() => onChangeFilters(toggleTag(filters, tag))}
+            />
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
 
 export function TemplateFiltersSheet({
   visible,
@@ -82,20 +113,11 @@ export function TemplateFiltersSheet({
       </FilterSection>
 
       <FilterSection title="Focus">
-        <View style={styles.optionRows}>
-          {focusOptionRows(FOCUS_TAGS).map((row) => (
-            <View key={row.join()} style={styles.optionRow}>
-              {row.map((tag) => (
-                <FilterOption
-                  key={tag}
-                  label={templateTagLabel(tag)}
-                  selected={filters.tags?.includes(tag) ?? false}
-                  onPress={() => onChangeFilters(toggleTag(filters, tag))}
-                />
-              ))}
-            </View>
-          ))}
-        </View>
+        <TagOptions rows={focusOptionRows()} filters={filters} onChangeFilters={onChangeFilters} />
+      </FilterSection>
+
+      <FilterSection title="Level">
+        <TagOptions rows={tagOptionRows(LEVEL_TAGS)} filters={filters} onChangeFilters={onChangeFilters} />
       </FilterSection>
 
       <FilterSection>
