@@ -18,7 +18,8 @@ Precondition: no active and no planned cycle (chain step 2: right after R-01).
    - check the length is 4 weeks;
    - tap "−" next to days per week until it is 2.
 9. Tap "Continue". On the days step a coachmark points at the ⇅ in front of "Day 1" — tap "Got it".
-10. Tap the ⇅. In the "Reorder days" sheet drag Day 2 by its ≡ above Day 1, then tap "Done".
+10. Tap the ⇅. In the "Reorder days" sheet drag Day 2 by its ≡ above Day 1, then tap "Done". Open the
+    sheet again and drag the days back, so the strength day is Day 1 again — the chain needs it there.
 11. Tap "Continue" to the last step, then tap "Save cycle".
 
 ## Expect
@@ -43,8 +44,9 @@ Precondition: no active and no planned cycle (chain step 2: right after R-01).
   reads Day 2, Day 1). The day open in the tabs is lit in the sheet and stays lit as it moves.
   After "Done" the tabs are renumbered: Day 1 holds the medball throws, Heavy Bag and Cooldown,
   Day 2 the former Day 1, and the tab of the day that was open is the one open. Opening the sheet
-  again and closing it by dragging it down changes nothing.
-- Step 11: the review step shows 4 weeks and 2 days per week, with the days in the new order.
+  again and closing it by dragging it down changes nothing. After dragging back, Day 1 is the
+  strength day again.
+- Step 11: the review step shows 4 weeks and 2 days per week, with the strength day as Day 1.
 - After saving: the Cycles tab shows the cycle as planned, with a "Start" pill, and a one-time
   coachmark points at it (first planned cycle only; close it).
 - The Workout tab shows the empty state for a cycle that is planned but not started, with a

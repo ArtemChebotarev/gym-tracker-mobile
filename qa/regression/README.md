@@ -108,7 +108,7 @@ Rules for steps:
 - A tap on a sheet's dimmed backdrop can go through to what is under it.
 - The first tap after typing, or after a sheet or dialog closes, is often lost: Log and Start
   timer may need a second tap — check the result before tapping again, a second tap on a ✓ unlogs.
-- The first time a week of a cycle is completed (in the chain: R-20, Week 1 Day 2), the system
+- The first time a week of a cycle is completed (in the chain: R-12 step 5, Skip workout on Week 1 Day 2), the system
   App Store rating dialog comes up once after the summary closes. Tap "Not Now". A TestFlight
   build never shows it, so phone scenarios don't expect it.
 - The first tap after a menu or dropdown closes is often lost, and the next one lands. Mind the

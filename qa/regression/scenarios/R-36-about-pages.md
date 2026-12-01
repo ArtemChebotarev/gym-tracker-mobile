@@ -8,9 +8,9 @@ Precondition: any; the simulator is online.
 
 1. Open the Settings tab and scroll to the About section at the bottom.
 2. Tap "Privacy Policy".
-3. Tap "Done" in the sheet.
+3. Close the sheet with its ✓ (top left).
 4. Tap "Support".
-5. Tap "Done" in the sheet.
+5. Close the sheet with its ✓.
 
 ## Expect
 
@@ -23,4 +23,4 @@ Precondition: any; the simulator is online.
 
 ## Manual only
 
-- Offline, the sheet shows the browser's own can't-connect page and "Done" still closes it.
+- Offline, the sheet shows the browser's own can't-connect page and its ✓ still closes it.
