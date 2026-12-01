@@ -115,6 +115,29 @@ exports[`WorkoutScreen header matches the completed snapshot 1`] = `
                  Day 2
               </Text>
             </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+              }
+            }
+          >
+            <Text
+              numberOfLines={1}
+              style={
+                {
+                  "color": "#8A9099",
+                  "flexShrink": 1,
+                  "fontSize": 17,
+                  "fontWeight": "400",
+                }
+              }
+            >
+              Tue, 15 Sep · Upper/lower
+            </Text>
             <View
               accessibilityLabel="Completed"
               accessible={true}
@@ -122,20 +145,20 @@ exports[`WorkoutScreen header matches the completed snapshot 1`] = `
                 {
                   "alignItems": "center",
                   "backgroundColor": "#CDFF57",
-                  "borderRadius": 14,
-                  "height": 28,
+                  "borderRadius": 10,
+                  "height": 20,
                   "justifyContent": "center",
-                  "width": 28,
+                  "width": 20,
                 }
               }
               testID="workout-completed-check"
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={16}
-                bbWidth={16}
+                bbHeight={14}
+                bbWidth={14}
                 focusable={false}
-                height={16}
+                height={14}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -147,14 +170,14 @@ exports[`WorkoutScreen header matches the completed snapshot 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 16,
-                      "width": 16,
+                      "height": 14,
+                      "width": 14,
                     },
                   ]
                 }
                 vbHeight={24}
                 vbWidth={24}
-                width={16}
+                width={14}
               >
                 <RNSVGGroup
                   fill={
@@ -203,17 +226,6 @@ exports[`WorkoutScreen header matches the completed snapshot 1`] = `
               </RNSVGSvgView>
             </View>
           </View>
-          <Text
-            style={
-              {
-                "color": "#8A9099",
-                "fontSize": 17,
-                "fontWeight": "400",
-              }
-            }
-          >
-            Tue, 15 Sep · Upper/lower
-          </Text>
         </View>
         <View
           style={
@@ -1082,6 +1094,29 @@ exports[`WorkoutScreen header matches the history snapshot 1`] = `
                  Day 2
               </Text>
             </Text>
+          </View>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+              }
+            }
+          >
+            <Text
+              numberOfLines={1}
+              style={
+                {
+                  "color": "#8A9099",
+                  "flexShrink": 1,
+                  "fontSize": 17,
+                  "fontWeight": "400",
+                }
+              }
+            >
+              Tue, 15 Sep · Upper/lower
+            </Text>
             <View
               accessibilityLabel="Completed"
               accessible={true}
@@ -1089,20 +1124,20 @@ exports[`WorkoutScreen header matches the history snapshot 1`] = `
                 {
                   "alignItems": "center",
                   "backgroundColor": "#CDFF57",
-                  "borderRadius": 14,
-                  "height": 28,
+                  "borderRadius": 10,
+                  "height": 20,
                   "justifyContent": "center",
-                  "width": 28,
+                  "width": 20,
                 }
               }
               testID="workout-completed-check"
             >
               <RNSVGSvgView
                 align="xMidYMid"
-                bbHeight={16}
-                bbWidth={16}
+                bbHeight={14}
+                bbWidth={14}
                 focusable={false}
-                height={16}
+                height={14}
                 meetOrSlice={0}
                 minX={0}
                 minY={0}
@@ -1114,14 +1149,14 @@ exports[`WorkoutScreen header matches the history snapshot 1`] = `
                     },
                     {
                       "flex": 0,
-                      "height": 16,
-                      "width": 16,
+                      "height": 14,
+                      "width": 14,
                     },
                   ]
                 }
                 vbHeight={24}
                 vbWidth={24}
-                width={16}
+                width={14}
               >
                 <RNSVGGroup
                   fill={
@@ -1170,17 +1205,6 @@ exports[`WorkoutScreen header matches the history snapshot 1`] = `
               </RNSVGSvgView>
             </View>
           </View>
-          <Text
-            style={
-              {
-                "color": "#8A9099",
-                "fontSize": 17,
-                "fontWeight": "400",
-              }
-            }
-          >
-            Tue, 15 Sep · Upper/lower
-          </Text>
         </View>
       </View>
       <View
@@ -1780,17 +1804,29 @@ exports[`WorkoutScreen header matches the live snapshot 1`] = `
               </Text>
             </Text>
           </View>
-          <Text
+          <View
             style={
               {
-                "color": "#8A9099",
-                "fontSize": 17,
-                "fontWeight": "400",
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
               }
             }
           >
-            Tue, 15 Sep · Upper/lower
-          </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                {
+                  "color": "#8A9099",
+                  "flexShrink": 1,
+                  "fontSize": 17,
+                  "fontWeight": "400",
+                }
+              }
+            >
+              Tue, 15 Sep · Upper/lower
+            </Text>
+          </View>
         </View>
         <View
           style={
@@ -2826,17 +2862,29 @@ exports[`WorkoutScreen header matches the preview snapshot 1`] = `
               </Text>
             </Text>
           </View>
-          <Text
+          <View
             style={
               {
-                "color": "#8A9099",
-                "fontSize": 17,
-                "fontWeight": "400",
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
               }
             }
           >
-            Upper/lower
-          </Text>
+            <Text
+              numberOfLines={1}
+              style={
+                {
+                  "color": "#8A9099",
+                  "flexShrink": 1,
+                  "fontSize": 17,
+                  "fontWeight": "400",
+                }
+              }
+            >
+              Upper/lower
+            </Text>
+          </View>
         </View>
         <View
           style={
