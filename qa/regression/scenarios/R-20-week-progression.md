@@ -27,6 +27,9 @@ Day 2 holds every exercise type. A strength or power set is logged by its Log sq
   week (first structural edit only).
 - Step 6: the summary says progression was added to next week's Day 2, with +1 rep per strength
   exercise, and names the next week's Day 1 as next.
+- Step 6: no App Store rating dialog. It comes up only the first time a week of the cycle closes,
+  and in the chain Week 1 has already closed in R-12 (step 5, Skip workout on Week 1 Day 2). Run
+  on its own on Week 1 Day 2, it does come up here once — tap "Not Now".
 - Step 7, the next week's Day 2:
   - every strength set shows a reps target equal to the reps logged in the same set + 1, with the
     same weight prefilled;

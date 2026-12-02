@@ -108,6 +108,9 @@ Rules for steps:
 - A tap on a sheet's dimmed backdrop can go through to what is under it.
 - The first tap after typing, or after a sheet or dialog closes, is often lost: Log and Start
   timer may need a second tap — check the result before tapping again, a second tap on a ✓ unlogs.
+- The first time a week of a cycle is completed (in the chain: R-12 step 5, Skip workout on Week 1 Day 2), the system
+  App Store rating dialog comes up once after the summary closes. Tap "Not Now". A TestFlight
+  build never shows it, so phone scenarios don't expect it.
 - The first tap after a menu or dropdown closes is often lost, and the next one lands. Mind the
   header ⋯ of a workout: "Stop cycle" is in it (its confirmation asks to type END CYCLE, so a
   stray tap can't stop the cycle by itself).
@@ -133,10 +136,10 @@ Cycle **A** is created from the "Upper / Lower + Boxing Hybrid" template cut to 
 | 6 | A completed | R-25, R-26 |
 | 7 | Cycle C copied from A | R-05, R-23 |
 | 8 | A and C in Completed | R-24 |
-| 9 | Any; R-34 makes and deletes its own throwaway cycle, R-35 starts and stops one | R-27 – R-30, R-33 – R-35 |
+| 9 | Any; R-34 makes and deletes its own throwaway cycle, R-35 starts and stops one | R-27 – R-30, R-33 – R-36 |
 | 10 | R-32 on the chain's data; then a fresh install (a backup restores only into an empty app) | R-32, R-31 |
 
-Phone scenarios D-01 – D-05 run separately, on real workouts with the TestFlight build.
+Phone scenarios D-01 – D-06 run separately, on real workouts with the TestFlight build.
 
 **A run in pounds.** Before step 2 set Settings → Weight unit to pounds: every cycle of the chain is
 then created in lb, and every weight on screen reads in lb. Examples in the scenarios that name a
@@ -144,7 +147,8 @@ unit stand for the unit of the run. R-33 checks the two units side by side which
 ran in.
 
 **R-31 and a new migration.** A backup restores only into a build with the same schema version.
-When the release under test adds a migration (1.1: `0013_mesocycle_weight_unit`), a file exported
+When the release under test adds a migration (1.1: `0013_mesocycle_weight_unit` to
+`0015_settings_review_prompt`), a file exported
 by the phone's older TestFlight build is refused on the simulator as written by a different
 version — expected, not a bug. Run R-31 once the phone has the TestFlight build of this release.
 Run against the older build, the import ends in that refusal (an error naming both versions, nothing
@@ -189,11 +193,13 @@ restored): record it as expected, not as a failure.
 | [R-33](scenarios/R-33-weight-unit.md) | Weight unit: Settings default, picked per cycle, history per unit | P0 | 08, 08.5, 08.6, 03 | Sim |
 | [R-34](scenarios/R-34-completed-delete.md) | Completed: delete a cycle with its history, from the list and the detail | P1 | 08.3, 08.9, 08.6 | Sim |
 | [R-35](scenarios/R-35-cycle-length.md) | Change the length of a running cycle: deload moves, the next week re-plans | P1 | 08.7, 03 | Sim |
+| [R-36](scenarios/R-36-about-pages.md) | Settings → About: Privacy Policy and Support open in the app | P1 | 08 | Sim |
 | [D-01](scenarios/D-01-rest-notification.md) | Rest notification in the background and on the lock screen | P0 | 05, 08 | Phone |
 | [D-02](scenarios/D-02-real-workout.md) | An ordinary workout on the TestFlight build | P0 | 05, 08.7 | Phone |
 | [D-03](scenarios/D-03-sound-vibration.md) | In-app sound and vibration follow Settings | P1 | 08 | Phone |
 | [D-04](scenarios/D-04-keep-awake.md) | Keep-awake during rest | P1 | 05 | Phone |
 | [D-05](scenarios/D-05-interval-background.md) | Interval timer in the background: ticks in silent mode, mixes with music | P1 | 05 | Phone |
+| [D-06](scenarios/D-06-telemetry.md) | Anonymous telemetry reaches PostHog | P1 | 11 | Phone |
 
 Not covered on purpose: error states that can't be produced by hand (they are covered by unit
 tests), and what the spec defers past 1.0.

@@ -15,7 +15,7 @@ Precondition: cycle A active, every workout done except Week 4 Day 2.
 
 ## Expect
 
-- Step 1: the summary is the cycle-done variant — 4 weeks, 8 of 8 workouts — with "Finish cycle"
+- Step 1: the summary is the cycle-done variant — 4 weeks, the workouts done out of 8 (a skipped day doesn't count: 7 of 8 in the chain) — with "Finish cycle"
   instead of "Next workout".
 - Step 2: a confirmation with "Cancel" and a confirm button. After Cancel the cycle is still
   active: it does not finish by itself. The summary is gone, the screen is still Week 4 Day 2.
