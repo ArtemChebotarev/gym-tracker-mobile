@@ -119,3 +119,35 @@ describe('History session route', () => {
     read.mockRestore();
   });
 });
+
+// GT-279: a day of a *finished* block — not a stopped one — offers the ways to the next block, and
+// whichever editor it opens leaves over this page quietly, as the copy does.
+describe('History session route — a finished block', () => {
+  beforeEach(async () => {
+    const mesocycle = await repositories().mesocycleRepo.getById(WORKOUT_FIXTURE_IDS.mesocycle);
+    await repositories().mesocycleRepo.update({ ...mesocycle!, status: 'completed' });
+  });
+
+  test('Plan a new cycle raises the creation-method sheet, and a pick opens its editor', async () => {
+    renderRoute();
+    await screen.findByText('Week 1 Day 1');
+
+    fireEvent.press(screen.getByRole('button', { name: 'Plan a new cycle' }));
+    expect(await screen.findByText('How do you want to start?')).toBeTruthy();
+    fireEvent.press(screen.getByText('From scratch'));
+    fireEvent.press(screen.getByRole('button', { name: 'Next' }));
+
+    expect(mockSetOptions).toHaveBeenCalledWith({ animation: 'none' });
+    expect(mockPush).toHaveBeenCalledWith('/meso-editor/new');
+  });
+
+  test('a stopped block offers neither', async () => {
+    const mesocycle = await repositories().mesocycleRepo.getById(WORKOUT_FIXTURE_IDS.mesocycle);
+    await repositories().mesocycleRepo.update({ ...mesocycle!, status: 'abandoned' });
+    renderRoute();
+    await screen.findByText('Week 1 Day 1');
+
+    expect(screen.queryByRole('button', { name: 'Plan a new cycle' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Copy current cycle' })).toBeNull();
+  });
+});

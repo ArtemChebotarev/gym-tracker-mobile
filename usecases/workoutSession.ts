@@ -309,6 +309,11 @@ export type WorkoutHeader = {
   isDeload: boolean;
   /** The round accent check — completed sessions only. */
   isCompleted: boolean;
+  /**
+   * The block is `completed` (GT-279): the `Cycle finished` chip stands in the check's place on
+   * every session of it. A stopped (`abandoned`) block gets none — see `showCopyMesocycle`.
+   */
+  isCycleFinished: boolean;
 };
 
 /** What the header's `⋯` menu allows for the session (08.7, "Меню шапки"). */
@@ -374,6 +379,9 @@ export type WorkoutSessionModel = {
    *
    * A stopped (`abandoned`) block gets no button: it was called off, and offering it as the basis
    * of the next one reads as not having noticed.
+   *
+   * `Plan a new cycle` stands above it, secondary (GT-279): the other way on from a finished block
+   * — template or scratch, the same choice `+` on 08.3 offers. Copy stays the primary one.
    *
    * The label says `Copy current meso` (Artem's wording): "current" is the block being stood in,
    * and `Copy` is what the same action is already called on 08.3's finished rows — one word for
@@ -813,6 +821,7 @@ function fromTree(
     mesocycleName: mesocycle.name,
     isDeload: session.isDeload,
     isCompleted: session.status === 'completed',
+    isCycleFinished: mesocycle.status === 'completed',
   };
   const date = sessionDisplayDate(session);
   if (date !== undefined) {
@@ -886,6 +895,7 @@ async function previewOf(
       mesocycleName: tree.mesocycle.name,
       isDeload: session?.isDeload ?? isDeloadWeek(tree.mesocycle.lengthWeeks, slot.weekNumber),
       isCompleted: false,
+      isCycleFinished: false,
     },
     progress: 0,
     weightUnit: tree.mesocycle.weightUnit,

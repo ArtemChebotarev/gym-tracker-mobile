@@ -359,9 +359,10 @@ export default function TodayScreen() {
         onPress: () =>
           finishMesocycle.mutate(mesoId, {
             // Nothing navigates: the screen stays on the workout it was on, and `Finish mesocycle`
-            // is replaced in place by `Copy current meso` once the re-read model comes back
-            // (Artem, 24.09.2026 — a finished block is still worth standing on, and block-level
-            // actions like its history will land beside that button).
+            // is replaced in place by `Plan a new cycle` / `Copy current meso` once the re-read
+            // model comes back (Artem, 24.09.2026 — a finished block is still worth standing on).
+            // The screen scrolls down to them by itself, and the header says `Cycle finished`
+            // (GT-279): without either, the day read as a screen that hadn't updated.
             onError: () => Alert.alert("Couldn't finish the training cycle", 'Try again.'),
           }),
       },
@@ -786,6 +787,7 @@ export default function TodayScreen() {
             });
           }
         }}
+        onPlanNewCycle={methodSheet.open}
         isFinishingMesocycle={finishMesocycle.isPending}
         fallback={{
           ...todayEmptyCopy(

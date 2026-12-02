@@ -256,6 +256,7 @@ describe('getWorkoutSession — live', () => {
       mesocycleName: 'Upper/lower',
       isDeload: false,
       isCompleted: false,
+      isCycleFinished: false,
     });
     expect(model.progress).toBeCloseTo(2 / 5);
     expect(model.showFinish).toBe(false);
@@ -582,6 +583,8 @@ describe('getWorkoutSession — Copy current meso', () => {
     const model = await getWorkoutSession('w1d1', await closedBlock('completed'));
 
     expect(model.showCopyMesocycle).toBe(true);
+    // And the header says so (GT-279).
+    expect(model.header.isCycleFinished).toBe(true);
     // The two never show together: one is for a running block, the other for a closed one.
     expect(model.showFinishMesocycle).toBe(false);
   });
@@ -589,19 +592,24 @@ describe('getWorkoutSession — Copy current meso', () => {
   test('not while the block is still running', async () => {
     const { deps } = await setUp();
 
-    expect((await getWorkoutSession('w1d1', deps)).showCopyMesocycle).toBe(false);
+    const model = await getWorkoutSession('w1d1', deps);
+
+    expect(model.showCopyMesocycle).toBe(false);
+    expect(model.header.isCycleFinished).toBe(false);
   });
 
   test('never from a stopped block — it was called off, not finished', async () => {
     const model = await getWorkoutSession('w1d1', await closedBlock('abandoned'));
 
     expect(model.showCopyMesocycle).toBe(false);
+    expect(model.header.isCycleFinished).toBe(false);
   });
 
   test('every session of a finished block carries it, not only its last', async () => {
     const model = await getWorkoutSession('w1d2', await closedBlock('completed'));
 
     expect(model.showCopyMesocycle).toBe(true);
+    expect(model.header.isCycleFinished).toBe(true);
   });
 });
 
@@ -765,6 +773,7 @@ describe('getWorkoutSession — preview', () => {
       mesocycleName: 'Upper/lower',
       isDeload: false,
       isCompleted: false,
+      isCycleFinished: false,
     });
     expect(model.exercises.map((exercise) => exercise.name)).toEqual(['Back squat', 'Leg curl']);
     expect(model.unlocksAfter).toEqual({ weekNumber: 2, dayNumber: 2 });

@@ -165,6 +165,11 @@ export type WorkoutScreenProps = {
   onOpenNext: (sessionId: string) => void;
   /** Flow C on the block this session belongs to. Only offered when `showCopyMesocycle`. */
   onCopyMesocycle: () => void;
+  /**
+   * The way to a new block other than a copy (GT-279) — the creation-method sheet, as `+` on 08.3.
+   * Shown above `Copy current cycle`, on the same condition.
+   */
+  onPlanNewCycle: () => void;
   /** Closes the mesocycle (052). Only offered when `showFinishMesocycle`. */
   onFinishMesocycle: () => void;
   /** The mesocycle's Finish is being saved — the button is disabled so it can't be pressed twice. */
@@ -232,6 +237,7 @@ export function WorkoutScreen({
   onOpenNext,
   onFinishMesocycle,
   onCopyMesocycle,
+  onPlanNewCycle,
   isFinishingMesocycle,
   fallback,
   loadError,
@@ -255,6 +261,19 @@ export function WorkoutScreen({
     }
     finishWasReady.current = finishReady;
   }, [finishReady, model]);
+  // And to `Plan a new cycle` / `Copy current cycle` the moment the block gets finished (GT-279):
+  // the screen stays on the day, and without this the way on sits below every card, out of sight.
+  const cycleFinished = model?.showCopyMesocycle === true;
+  const cycleWasFinished = useRef<boolean | undefined>(undefined);
+  useEffect(() => {
+    if (model === undefined) {
+      return;
+    }
+    if (cycleWasFinished.current === false && cycleFinished) {
+      scrollRef.current?.scrollToEnd({ animated: true });
+    }
+    cycleWasFinished.current = cycleFinished;
+  }, [cycleFinished, model]);
   const tourDue = useDelayedFlag(coachmarks?.visible === true, TOUR_DELAY_MS);
   // Worked out from the model, which isn't there on the first frames.
   const rangesIndex =
@@ -520,7 +539,8 @@ export function WorkoutScreen({
                 </View>
               )}
               {model.showCopyMesocycle && (
-                <View style={styles.finish}>
+                <View style={styles.cycleActions}>
+                  <Button label="Plan a new cycle" variant="secondary" onPress={onPlanNewCycle} />
                   <Button label="Copy current cycle" onPress={onCopyMesocycle} />
                 </View>
               )}

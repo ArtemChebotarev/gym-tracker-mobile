@@ -403,8 +403,8 @@ describe('Today tab — header menu', () => {
   });
 });
 
-// Finishing a block leaves the screen on the workout it was on, and `Copy current meso` takes
-// `Finish mesocycle`'s place there (Artem, 24.09.2026). The screen used to be sent away to an
+// Finishing a block leaves the screen on the workout it was on, and `Plan a new cycle` with
+// `Copy current meso` take `Finish mesocycle`'s place there (Artem, 24.09.2026; GT-279). The screen used to be sent away to an
 // empty state, which is a poor place to decide what comes next from — and no place at all for the
 // block-level actions meant to join that button.
 describe('Today tab — Finish mesocycle, then plan the next one', () => {
@@ -446,5 +446,19 @@ describe('Today tab — Finish mesocycle, then plan the next one', () => {
       pathname: '/meso-editor/copy',
       params: { sourceMesoId: WORKOUT_FIXTURE_IDS.mesocycle },
     });
+  });
+  // GT-279: the other way on from a finished block — the same sheet `+` on Cycles raises.
+  test('Plan a new cycle raises the creation-method sheet', async () => {
+    await finishEveryWorkout();
+    mockParams = { sessionId: WORKOUT_FIXTURE_IDS.live };
+    renderToday();
+    await screen.findByText('Week 2 Day 1');
+    fireEvent.press(await screen.findByRole('button', { name: 'Finish cycle' }));
+    pressAlertButton('Finish');
+
+    fireEvent.press(await screen.findByRole('button', { name: 'Plan a new cycle' }));
+
+    expect(await screen.findByText('How do you want to start?')).toBeTruthy();
+    expect(mockPush).not.toHaveBeenCalled();
   });
 });
