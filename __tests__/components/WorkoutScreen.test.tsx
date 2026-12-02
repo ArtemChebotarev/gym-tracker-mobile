@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
+import { ScrollView } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import { WorkoutScreen, type WorkoutScreenProps } from '@components/WorkoutScreen';
@@ -65,6 +66,7 @@ const LIVE: WorkoutSessionModel = {
     mesocycleName: 'Upper/lower',
     isDeload: false,
     isCompleted: false,
+    isCycleFinished: false,
   },
   progress: 0.4,
   exercises: [makeExercise()],
@@ -101,6 +103,7 @@ const PREVIEW: WorkoutSessionModel = {
     mesocycleName: 'Upper/lower',
     isDeload: false,
     isCompleted: false,
+    isCycleFinished: false,
   },
   progress: 0,
   exercises: [makeExercise({ targetRir: undefined })],
@@ -118,6 +121,7 @@ function makeProps(overrides: Partial<WorkoutScreenProps> = {}): WorkoutScreenPr
     isPending: false,
     onOpenGrid: jest.fn(),
     onCopyMesocycle: jest.fn(),
+    onPlanNewCycle: jest.fn(),
     menuActions: {
       addExercise: jest.fn(),
       skipWorkout: jest.fn(),
@@ -564,9 +568,9 @@ describe('WorkoutScreen states', () => {
   });
 });
 
-// Finishing the block doesn't take the screen anywhere: `Copy current meso` appears where
-// `Finish mesocycle` was, so what you just closed is still on screen when you decide what follows
-// it (Artem, 24.09.2026). Block-level actions — its history — will land beside it.
+// Finishing the block doesn't take the screen anywhere: `Plan a new cycle` and `Copy current meso`
+// appear where `Finish mesocycle` was, so what you just closed is still on screen when you decide
+// what follows it (Artem, 24.09.2026), and the list scrolls down to them (GT-279).
 describe('WorkoutScreen Copy current meso', () => {
   test('a finished block offers to build the next one from it', () => {
     const onCopyMesocycle = jest.fn();
@@ -588,6 +592,77 @@ describe('WorkoutScreen Copy current meso', () => {
     renderWithSafeArea(<WorkoutScreen {...makeProps({ model: COMPLETED })} />);
 
     expect(screen.queryByRole('button', { name: 'Copy current cycle' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Plan a new cycle' })).toBeNull();
+  });
+
+  test('GT-279: the header says Cycle finished in place of the check', () => {
+    renderWithSafeArea(
+      <WorkoutScreen
+        {...makeProps({
+          model: {
+            ...COMPLETED,
+            header: { ...COMPLETED.header, isCycleFinished: true },
+            showCopyMesocycle: true,
+          },
+        })}
+      />,
+    );
+
+    expect(screen.getByText('Cycle finished')).toBeTruthy();
+    expect(screen.queryByTestId('workout-completed-check')).toBeNull();
+  });
+
+  test('GT-279: a completed day of a running block keeps its check, with no chip', () => {
+    renderWithSafeArea(<WorkoutScreen {...makeProps({ model: COMPLETED })} />);
+
+    expect(screen.getByTestId('workout-completed-check')).toBeTruthy();
+    expect(screen.queryByText('Cycle finished')).toBeNull();
+  });
+
+  test('GT-279: Plan a new cycle sits above the copy and raises the way to a new block', () => {
+    const onPlanNewCycle = jest.fn();
+    renderWithSafeArea(
+      <WorkoutScreen
+        {...makeProps({
+          model: { ...COMPLETED, showCopyMesocycle: true },
+          onPlanNewCycle,
+        })}
+      />,
+    );
+    const buttons = screen.getAllByRole('button');
+    const plan = screen.getByRole('button', { name: 'Plan a new cycle' });
+    const copy = screen.getByRole('button', { name: 'Copy current cycle' });
+
+    fireEvent.press(plan);
+
+    expect(buttons.indexOf(plan)).toBe(buttons.indexOf(copy) - 1);
+    expect(onPlanNewCycle).toHaveBeenCalledTimes(1);
+  });
+
+  test('GT-279: scrolls down to them the moment the block gets finished', () => {
+    const scrollToEnd = jest.spyOn(ScrollView.prototype, 'scrollToEnd');
+    const props = makeProps({ model: { ...COMPLETED, showFinishMesocycle: true } });
+    renderWithSafeArea(<WorkoutScreen {...props} />);
+    expect(scrollToEnd).not.toHaveBeenCalled();
+
+    screen.rerender(
+      <SafeAreaProvider initialMetrics={TEST_SAFE_AREA_METRICS}>
+        <WorkoutScreen {...props} model={{ ...COMPLETED, showCopyMesocycle: true }} />
+      </SafeAreaProvider>,
+    );
+
+    expect(scrollToEnd).toHaveBeenCalledWith({ animated: true });
+    scrollToEnd.mockRestore();
+  });
+
+  test('GT-279: but not when it opens on a block that was finished already', () => {
+    const scrollToEnd = jest.spyOn(ScrollView.prototype, 'scrollToEnd');
+    renderWithSafeArea(
+      <WorkoutScreen {...makeProps({ model: { ...COMPLETED, showCopyMesocycle: true } })} />,
+    );
+
+    expect(scrollToEnd).not.toHaveBeenCalled();
+    scrollToEnd.mockRestore();
   });
 
   test('takes the place of Finish mesocycle rather than sitting beside it', () => {

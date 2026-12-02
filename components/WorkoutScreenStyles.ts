@@ -34,6 +34,11 @@ export const styles = StyleSheet.create({
   finish: {
     paddingTop: SPACING['space/gap'],
   },
+  /** `Plan a new cycle` over `Copy current cycle` (GT-279), the same gap as between the others. */
+  cycleActions: {
+    paddingTop: SPACING['space/gap'],
+    gap: SPACING['space/gap'],
+  },
   finishHint: {
     paddingTop: SPACING['space/gap'],
     textAlign: 'center',

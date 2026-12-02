@@ -11,7 +11,8 @@
 // here holds nothing but the title, the subtitle and the way back. A deload session gets a neutral
 // `Deload` badge on the subtitle line, ahead of the check — lighter weights and fewer sets
 // otherwise read like a mistake. The marks left the title line in GT-278: beside the two buttons
-// they squeezed `Week 4 Day 2` onto two lines. The progress ratio comes straight from the model (088) — nothing
+// they squeezed `Week 4 Day 2` onto two lines. On a day of a finished block an accent
+// `Cycle finished` chip takes the check's place (GT-279). The progress ratio comes straight from the model (088) — nothing
 // is computed here.
 //
 // The `⋯` is an ActionMenu (117): its actions open as a native menu out of the button itself
@@ -167,6 +168,11 @@ export type WorkoutScreenProps = {
   onOpenNext: (sessionId: string) => void;
   /** Flow C on the block this session belongs to. Only offered when `showCopyMesocycle`. */
   onCopyMesocycle: () => void;
+  /**
+   * The way to a new block other than a copy (GT-279) — the creation-method sheet, as `+` on 08.3.
+   * Shown above `Copy current cycle`, on the same condition.
+   */
+  onPlanNewCycle: () => void;
   /** Closes the mesocycle (052). Only offered when `showFinishMesocycle`. */
   onFinishMesocycle: () => void;
   /** The mesocycle's Finish is being saved — the button is disabled so it can't be pressed twice. */
@@ -234,6 +240,7 @@ export function WorkoutScreen({
   onOpenNext,
   onFinishMesocycle,
   onCopyMesocycle,
+  onPlanNewCycle,
   isFinishingMesocycle,
   fallback,
   loadError,
@@ -257,6 +264,19 @@ export function WorkoutScreen({
     }
     finishWasReady.current = finishReady;
   }, [finishReady, model]);
+  // And to `Plan a new cycle` / `Copy current cycle` the moment the block gets finished (GT-279):
+  // the screen stays on the day, and without this the way on sits below every card, out of sight.
+  const cycleFinished = model?.showCopyMesocycle === true;
+  const cycleWasFinished = useRef<boolean | undefined>(undefined);
+  useEffect(() => {
+    if (model === undefined) {
+      return;
+    }
+    if (cycleWasFinished.current === false && cycleFinished) {
+      scrollRef.current?.scrollToEnd({ animated: true });
+    }
+    cycleWasFinished.current = cycleFinished;
+  }, [cycleFinished, model]);
   const tourDue = useDelayedFlag(coachmarks?.visible === true, TOUR_DELAY_MS);
   // Worked out from the model, which isn't there on the first frames.
   const rangesIndex =
@@ -361,7 +381,14 @@ export function WorkoutScreen({
                 <Badge label="Deload" size="compact" />
               </View>
             )}
-            {header.isCompleted && (
+            {header.isCycleFinished && (
+              // In the check's place on every day of a finished block (GT-279): the screen stays on
+              // the day after Finish cycle, and this is what says the block is closed.
+              <View testID="workout-cycle-finished">
+                <Badge label="Cycle finished" variant="accent" size="compact" />
+              </View>
+            )}
+            {header.isCompleted && !header.isCycleFinished && (
               <View
                 testID="workout-completed-check"
                 accessible
@@ -522,7 +549,8 @@ export function WorkoutScreen({
                 </View>
               )}
               {model.showCopyMesocycle && (
-                <View style={styles.finish}>
+                <View style={styles.cycleActions}>
+                  <Button label="Plan a new cycle" variant="secondary" onPress={onPlanNewCycle} />
                   <Button label="Copy current cycle" onPress={onCopyMesocycle} />
                 </View>
               )}
