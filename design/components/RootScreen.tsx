@@ -12,8 +12,13 @@
 //
 // The optional title parts exist for the workout screen's header (08.7 · Тренировка, "Шапка",
 // shown by the Today tab): a faint `titleSuffix` in the same `type/screen-title` line (`Week 6` +
-// `Day 2`), a `titleAccessory` right after the title (the completed check), and a `subtitle` line
-// under it. They stay generic — the caller resolves their content.
+// `Day 2`), a `subtitle` line under it, and a `subtitleAccessory` at the end of that line (the
+// Deload badge, the completed check). They stay generic — the caller resolves their content.
+//
+// The marks sit on the subtitle line, not after the title (GT-278): the title line also holds the
+// trailing buttons, and with a badge and a check beside them the only thing left to give way was
+// the title itself, which broke as `Week 4 Day` / `2`. On the subtitle line the text gives way
+// instead — one line, cut with an ellipsis — and the title line never changes when a day closes.
 //
 // `onBack` is for the one screen that is a tab root in one place and a pushed page in another: the
 // workout screen, which the Today tab shows and which a closed block's grid pushes as `session/[id]`
@@ -32,10 +37,10 @@ export type RootScreenProps = {
   title: string;
   /** Rendered after `title` in the same line, in `text/faint`. */
   titleSuffix?: string;
-  /** Rendered right after the title line, e.g. a status mark. */
-  titleAccessory?: ReactNode;
-  /** A secondary line under the title. */
+  /** A secondary line under the title — one line, cut with an ellipsis when it doesn't fit. */
   subtitle?: string;
+  /** Status marks at the end of the subtitle line; they keep their size, the subtitle gives way. */
+  subtitleAccessory?: ReactNode;
   trailing?: ReactNode;
   /**
    * Makes the title line tappable. Nothing in the frame reacts visually — a title that looked
@@ -51,21 +56,18 @@ export type RootScreenProps = {
 export function RootScreen({
   title,
   titleSuffix,
-  titleAccessory,
   subtitle,
+  subtitleAccessory,
   trailing,
   onTitlePress,
   onBack,
   children,
 }: RootScreenProps) {
   const titleLine = (
-    <>
-      <Text style={styles.title}>
-        {title}
-        {titleSuffix !== undefined && <Text style={styles.titleSuffix}>{` ${titleSuffix}`}</Text>}
-      </Text>
-      {titleAccessory}
-    </>
+    <Text style={styles.title}>
+      {title}
+      {titleSuffix !== undefined && <Text style={styles.titleSuffix}>{` ${titleSuffix}`}</Text>}
+    </Text>
   );
 
   return (
@@ -88,7 +90,16 @@ export function RootScreen({
               {titleLine}
             </Pressable>
           )}
-          {subtitle !== undefined && <Text style={styles.subtitle}>{subtitle}</Text>}
+          {(subtitle !== undefined || subtitleAccessory !== undefined) && (
+            <View style={styles.subtitleRow}>
+              {subtitle !== undefined && (
+                <Text style={styles.subtitle} numberOfLines={1}>
+                  {subtitle}
+                </Text>
+              )}
+              {subtitleAccessory}
+            </View>
+          )}
         </View>
         {trailing}
       </Pressable>
@@ -131,7 +142,13 @@ const styles = StyleSheet.create({
   titleSuffix: {
     color: COLORS['text/faint'],
   },
+  subtitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING['space/gap-tight'],
+  },
   subtitle: {
+    flexShrink: 1,
     fontSize: TYPOGRAPHY['type/body'].fontSize,
     fontWeight: TYPOGRAPHY['type/body'].fontWeight,
     color: COLORS['text/muted'],

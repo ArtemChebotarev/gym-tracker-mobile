@@ -67,17 +67,23 @@ describe('RootScreen', () => {
     expect(screen.getByText('Day 2')).toBeTruthy();
   });
 
-  test('renders an optional accessory after the title and a subtitle under it', () => {
+  test('renders an optional subtitle under the title, with its accessory at the end of that line', () => {
     renderWithSafeArea(
       <RootScreen
         title="Week 6"
-        titleAccessory={<Text>✓</Text>}
         subtitle="Tue, 15 Sep · Upper/lower"
+        subtitleAccessory={<Text>✓</Text>}
       />,
     );
 
     expect(screen.getByText('✓')).toBeTruthy();
     expect(screen.getByText('Tue, 15 Sep · Upper/lower')).toBeTruthy();
+  });
+
+  test('keeps the subtitle to one line, so the marks after it never push it onto a second', () => {
+    renderWithSafeArea(<RootScreen title="Week 6" subtitle="Tue, 15 Sep · Upper/lower" />);
+
+    expect(screen.getByText('Tue, 15 Sep · Upper/lower')).toHaveProp('numberOfLines', 1);
   });
 });
 

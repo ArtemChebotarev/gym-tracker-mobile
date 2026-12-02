@@ -3,13 +3,15 @@
 // single ScrollView of exercise cards.
 //
 // Header: `Week N` + faint `Day N` in RootScreen's title line (the Today tab shows this screen, so
-// it shares the root screens' title treatment), the subtitle `date · mesocycle`, a round accent
-// check for a completed session only (not pressable), and the grid and `⋯` buttons, which exist in
+// it shares the root screens' title treatment), the subtitle `date · mesocycle` with the session's
+// status marks at its end — a round accent check for a completed session only (not pressable) —
+// and the grid and `⋯` buttons, which exist in
 // every mode but history (`showsHeaderActions`, 128): a day of a block that has ended is opened
 // from that block's detail screen, which is where its grid and its actions live — so the header
 // here holds nothing but the title, the subtitle and the way back. A deload session gets a neutral
-// `Deload` badge right after the title, ahead of the check — lighter weights and fewer sets
-// otherwise read like a mistake. The progress ratio comes straight from the model (088) — nothing
+// `Deload` badge on the subtitle line, ahead of the check — lighter weights and fewer sets
+// otherwise read like a mistake. The marks left the title line in GT-278: beside the two buttons
+// they squeezed `Week 4 Day 2` onto two lines. The progress ratio comes straight from the model (088) — nothing
 // is computed here.
 //
 // The `⋯` is an ActionMenu (117): its actions open as a native menu out of the button itself
@@ -369,12 +371,13 @@ export function WorkoutScreen({
         onBack={onBack}
         title={`Week ${header.weekNumber}`}
         titleSuffix={`Day ${header.dayNumber}`}
-        titleAccessory={
+        subtitle={formatWorkoutSubtitle(header)}
+        subtitleAccessory={
           <>
             {header.isDeload && (
-              // Badge pins itself to the top (alignSelf); the wrapper keeps it centred on the title.
+              // Badge pins itself to the top (alignSelf); the wrapper keeps it centred on the line.
               <View testID="workout-deload-badge">
-                <Badge label="Deload" />
+                <Badge label="Deload" size="compact" />
               </View>
             )}
             {header.isCompleted && (
@@ -384,12 +387,11 @@ export function WorkoutScreen({
                 accessibilityLabel="Completed"
                 style={styles.completedCheck}
               >
-                <CheckIcon size={ICON_SIZES['icon/glyph']} color={COLORS['accent/on']} />
+                <CheckIcon size={ICON_SIZES['icon/chip']} color={COLORS['accent/on']} />
               </View>
             )}
           </>
         }
-        subtitle={formatWorkoutSubtitle(header)}
         trailing={
           showsHeaderActions(model.mode) ? (
             <View style={styles.actions}>

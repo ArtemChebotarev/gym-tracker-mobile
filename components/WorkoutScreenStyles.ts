@@ -15,9 +15,9 @@ export const styles = StyleSheet.create({
     color: COLORS['text/faint'],
   },
   completedCheck: {
-    // A small round accent mark next to the title (08.7, "Шапка"), sized to sit inside the
-    // `type/screen-title` line.
-    ...circle(SIZES['size/badge']),
+    // A small round accent mark at the end of the subtitle line (08.7, "Шапка"), as tall as a line
+    // of its text, so the header keeps its height when the day closes (GT-278).
+    ...circle(SIZES['size/badge-compact']),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: COLORS.accent,
