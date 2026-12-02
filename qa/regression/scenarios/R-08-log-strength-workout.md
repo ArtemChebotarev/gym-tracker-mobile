@@ -37,7 +37,7 @@ A set is logged by tapping the empty square in its Log column; tapping the ✓ t
   added to next week's Day 1 and names Day 2 as next. Its only way out is "Next workout"; the
   scrim does nothing, by design.
 - Step 9: Week 1 Day 2 opens.
-- Step 10: the grid marks Week 1 Day 1 as done. The day opens read-only: a ✓ beside the title, no
+- Step 10: the grid marks Week 1 Day 1 as done. The day opens read-only: a ✓ at the end of the date line, no
   per-exercise ⋯ or ⓘ, plain values, tapping a ✓ does nothing, and "Next workout" at the bottom.
 
 ## Manual only
