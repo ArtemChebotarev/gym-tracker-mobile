@@ -11,7 +11,8 @@
 // here holds nothing but the title, the subtitle and the way back. A deload session gets a neutral
 // `Deload` badge on the subtitle line, ahead of the check — lighter weights and fewer sets
 // otherwise read like a mistake. The marks left the title line in GT-278: beside the two buttons
-// they squeezed `Week 4 Day 2` onto two lines. The progress ratio comes straight from the model (088) — nothing
+// they squeezed `Week 4 Day 2` onto two lines. On a day of a finished block an accent
+// `Cycle finished` chip takes the check's place (GT-279). The progress ratio comes straight from the model (088) — nothing
 // is computed here.
 //
 // The `⋯` is an ActionMenu (117): its actions open as a native menu out of the button itself
@@ -380,7 +381,14 @@ export function WorkoutScreen({
                 <Badge label="Deload" size="compact" />
               </View>
             )}
-            {header.isCompleted && (
+            {header.isCycleFinished && (
+              // In the check's place on every day of a finished block (GT-279): the screen stays on
+              // the day after Finish cycle, and this is what says the block is closed.
+              <View testID="workout-cycle-finished">
+                <Badge label="Cycle finished" variant="accent" size="compact" />
+              </View>
+            )}
+            {header.isCompleted && !header.isCycleFinished && (
               <View
                 testID="workout-completed-check"
                 accessible

@@ -595,6 +595,30 @@ describe('WorkoutScreen Copy current meso', () => {
     expect(screen.queryByRole('button', { name: 'Plan a new cycle' })).toBeNull();
   });
 
+  test('GT-279: the header says Cycle finished in place of the check', () => {
+    renderWithSafeArea(
+      <WorkoutScreen
+        {...makeProps({
+          model: {
+            ...COMPLETED,
+            header: { ...COMPLETED.header, isCycleFinished: true },
+            showCopyMesocycle: true,
+          },
+        })}
+      />,
+    );
+
+    expect(screen.getByText('Cycle finished')).toBeTruthy();
+    expect(screen.queryByTestId('workout-completed-check')).toBeNull();
+  });
+
+  test('GT-279: a completed day of a running block keeps its check, with no chip', () => {
+    renderWithSafeArea(<WorkoutScreen {...makeProps({ model: COMPLETED })} />);
+
+    expect(screen.getByTestId('workout-completed-check')).toBeTruthy();
+    expect(screen.queryByText('Cycle finished')).toBeNull();
+  });
+
   test('GT-279: Plan a new cycle sits above the copy and raises the way to a new block', () => {
     const onPlanNewCycle = jest.fn();
     renderWithSafeArea(

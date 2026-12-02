@@ -131,6 +131,7 @@ describe('History session route — a finished block', () => {
   test('Plan a new cycle raises the creation-method sheet, and a pick opens its editor', async () => {
     renderRoute();
     await screen.findByText('Week 1 Day 1');
+    expect(screen.getByText('Cycle finished')).toBeTruthy();
 
     fireEvent.press(screen.getByRole('button', { name: 'Plan a new cycle' }));
     expect(await screen.findByText('How do you want to start?')).toBeTruthy();
@@ -149,5 +150,6 @@ describe('History session route — a finished block', () => {
 
     expect(screen.queryByRole('button', { name: 'Plan a new cycle' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Copy current cycle' })).toBeNull();
+    expect(screen.queryByText('Cycle finished')).toBeNull();
   });
 });
